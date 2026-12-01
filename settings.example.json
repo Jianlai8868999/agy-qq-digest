@@ -1,0 +1,56 @@
+{
+  "onebot": {
+    "wsUrl": "ws://127.0.0.1:3001",
+    "httpUrl": "http://127.0.0.1:3000",
+    "accessToken": "YOUR_ONEBOT_ACCESS_TOKEN",
+    "reverseWsEnabled": false,
+    "reverseWsPort": 3011
+  },
+  "napcat": {
+    "webuiUrl": "http://127.0.0.1:6099",
+    "webuiConfigPath": "",
+    "autoStartScriptPath": "",
+    "targetUin": ""
+  },
+  "llm": {
+    "baseUrl": "https://api.openai.com/v1",
+    "apiKey": "YOUR_LLM_API_KEY",
+    "model": "gpt-4o-mini",
+    "reasoningEffort": "",
+    "focusPrompt": ""
+  },
+  "schedule": {
+    "enabled": false,
+    "mode": "interval",
+    "intervalMinutes": 180,
+    "dailyTime": "21:00",
+    "minMessages": 8,
+    "lookbackMinutes": 360,
+    "retentionDays": 14
+  },
+  "dealKeywords": [
+    "羊毛",
+    "神价",
+    "免单",
+    "领券",
+    "优惠券",
+    "白嫖",
+    "限免",
+    "0元",
+    "红包",
+    "补贴",
+    "福利",
+    "内测",
+    "邀请码",
+    "开源",
+    "发布"
+  ],
+  "groups": [
+    {
+      "groupId": "123456789",
+      "name": "示例技术交流群",
+      "remark": "Example Tech Group",
+      "enabled": true
+    }
+  ]
+}

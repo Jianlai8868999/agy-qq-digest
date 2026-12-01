@@ -1,0 +1,12 @@
+{
+  "name": "agy-qq-digest",
+  "displayName": "QQ 群干货雷达 · QQ Digest",
+  "version": "2.0.0",
+  "description": "Connect to specified QQ groups via standard OneBot v11 to capture real-time deals/useful info and generate scheduled background AI digests in the Antigravity side pane or standalone web mode.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Open the agy-qq-digest side panel to connect OneBot v11 and pick QQ groups to monitor",
+    "Configure local or OpenAI-compatible model for scheduled QQ group deal digests",
+    "Check my latest QQ group deal radar alerts and scheduled digest summaries"
+  ]
+}

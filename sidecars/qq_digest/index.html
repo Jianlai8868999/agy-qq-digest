@@ -1,0 +1,4097 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="obsidian" data-scale="1">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>agy-qq-digest · Optical Sanctuary v2.0</title>
+  <script src="/preload.js"></script>
+  <style>
+    :root,
+    html[data-theme="obsidian"] {
+      color-scheme: dark;
+      --eye-scale: 1;
+      --qd-bg: #111318;
+      --qd-card-bg: #181c24;
+      --qd-elev-bg: #1e232d;
+      --qd-input-bg: #131720;
+      --qd-fg: #edeae2;
+      --qd-muted: #a8b0bf;
+      --qd-pill-fg: #e2dfd7;
+      --qd-bd: rgba(237, 234, 226, 0.14);
+      --qd-bd-strong: rgba(237, 234, 226, 0.24);
+      --qd-accent: #3ec4a0;
+      --qd-accent-fg: #061a14;
+      --qd-gold: #e5b85c;
+      --qd-focus: #e5b85c;
+      --qd-pill: rgba(237, 234, 226, 0.06);
+      --qd-pill-bd: rgba(237, 234, 226, 0.16);
+      --qd-pill-hv: rgba(237, 234, 226, 0.12);
+      --ok: color-mix(in srgb, #10b981 68%, var(--qd-fg));
+      --warn: color-mix(in srgb, #f59e0b 68%, var(--qd-fg));
+      --err: color-mix(in srgb, #ef4444 72%, var(--qd-fg));
+      --qd-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+    }
+
+    html[data-theme="pine"] {
+      color-scheme: dark;
+      --qd-bg: #0e1614;
+      --qd-card-bg: #15201d;
+      --qd-elev-bg: #1b2925;
+      --qd-input-bg: #101917;
+      --qd-fg: #e9f1ec;
+      --qd-muted: #9eb6ad;
+      --qd-pill-fg: #dfebe4;
+      --qd-bd: rgba(233, 241, 236, 0.14);
+      --qd-bd-strong: rgba(233, 241, 236, 0.25);
+      --qd-accent: #45d0a8;
+      --qd-accent-fg: #051b14;
+      --qd-gold: #e5be67;
+      --qd-focus: #e5be67;
+      --qd-pill: rgba(233, 241, 236, 0.06);
+      --qd-pill-bd: rgba(233, 241, 236, 0.16);
+      --qd-pill-hv: rgba(233, 241, 236, 0.12);
+      --ok: color-mix(in srgb, #10b981 70%, var(--qd-fg));
+      --warn: color-mix(in srgb, #f59e0b 66%, var(--qd-fg));
+      --err: color-mix(in srgb, #f87171 72%, var(--qd-fg));
+      --qd-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
+    }
+
+    html[data-theme="paper"] {
+      color-scheme: light;
+      --qd-bg: #f5f2ea;
+      --qd-card-bg: #fcfbf7;
+      --qd-elev-bg: #efece2;
+      --qd-input-bg: #f2efe6;
+      --qd-fg: #1a1d24;
+      --qd-muted: #505766;
+      --qd-pill-fg: #262b35;
+      --qd-bd: rgba(26, 29, 36, 0.14);
+      --qd-bd-strong: rgba(26, 29, 36, 0.26);
+      --qd-accent: #0D614D;
+      --qd-accent-fg: #fcfbf7;
+      --qd-gold: #7C5006;
+      --qd-focus: #7C5006;
+      --qd-pill: rgba(26, 29, 36, 0.055);
+      --qd-pill-bd: rgba(26, 29, 36, 0.15);
+      --qd-pill-hv: rgba(26, 29, 36, 0.10);
+      --ok: #0B5F43;
+      --warn: #7B4504;
+      --err: #9E201B;
+      --qd-shadow: 0 6px 18px rgba(26, 29, 36, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      background: var(--qd-bg) !important;
+      color: var(--qd-fg) !important;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", sans-serif;
+      font-size: calc(14.5px * var(--eye-scale));
+      line-height: 1.62;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .app {
+      padding: 12px 12px 28px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    /* SVG Icons */
+    .ico {
+      width: calc(15px * var(--eye-scale));
+      height: calc(15px * var(--eye-scale));
+      stroke: currentColor;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      flex-shrink: 0;
+      vertical-align: -0.16em;
+    }
+    .ico.filled {
+      fill: currentColor;
+    }
+    .ico-brand {
+      width: calc(19px * var(--eye-scale));
+      height: calc(19px * var(--eye-scale));
+      color: var(--qd-accent);
+    }
+
+    /* Focus Ring */
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    summary:focus-visible,
+    a:focus-visible,
+    .switch:focus-within .track,
+    .drawer-head-btn:focus-visible {
+      outline: 2px solid var(--qd-focus);
+      outline-offset: 2px;
+    }
+
+    /* Top Header */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+      min-width: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .brand-title {
+      font-size: calc(15.5px * var(--eye-scale));
+      font-weight: 650;
+      letter-spacing: 0.01em;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .status-badges {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: calc(12.5px * var(--eye-scale));
+      font-weight: 550;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--qd-pill);
+      color: var(--qd-pill-fg);
+      border: 1px solid var(--qd-pill-bd);
+      font-variant-numeric: tabular-nums;
+      max-width: 100%;
+      white-space: nowrap;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--warn);
+      flex-shrink: 0;
+    }
+    .dot.ok {
+      background: var(--ok);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 22%, transparent);
+    }
+    .dot.off { background: var(--qd-muted); opacity: 0.65; }
+    .dot.err { background: var(--err); }
+
+    /* Optical Sanctuary Bar (Theme + Eye-Care Scale) */
+    .optics-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 6px 8px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      background: var(--qd-card-bg);
+      border: 1px solid var(--qd-bd);
+      min-width: 0;
+    }
+
+    .optics-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .optics-lbl {
+      font-size: calc(12.5px * var(--eye-scale));
+      color: var(--qd-muted);
+      margin-right: 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .opt-pill {
+      appearance: none;
+      border: 1px solid transparent;
+      background: var(--qd-pill);
+      color: var(--qd-muted);
+      border-radius: 7px;
+      padding: 3px 8px;
+      min-height: 28px;
+      font-size: calc(12.5px * var(--eye-scale));
+      font-weight: 550;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .opt-pill:hover {
+      color: var(--qd-fg);
+      background: var(--qd-pill-hv);
+    }
+    .opt-pill.active {
+      color: var(--qd-fg);
+      background: color-mix(in srgb, var(--qd-accent) 18%, var(--qd-card-bg));
+      border-color: color-mix(in srgb, var(--qd-accent) 56%, var(--qd-bd));
+      font-weight: 650;
+    }
+
+    .swatch-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1px solid rgba(128, 128, 128, 0.45);
+      flex-shrink: 0;
+    }
+    .swatch-obsidian { background: #181c24; box-shadow: inset 0 0 0 2px #3ec4a0; }
+    .swatch-pine { background: #15201d; box-shadow: inset 0 0 0 2px #45d0a8; }
+    .swatch-paper { background: #f5f2ea; box-shadow: inset 0 0 0 2px #167962; }
+
+    /* Sticky 4-Tab Navigation */
+    .tabs {
+      position: sticky;
+      top: 4px;
+      z-index: 20;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+      padding: 5px;
+      margin-bottom: 12px;
+      border-radius: 11px;
+      background: color-mix(in srgb, var(--qd-card-bg) 94%, var(--qd-bg));
+      border: 1px solid var(--qd-bd-strong);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--qd-shadow);
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--qd-muted);
+      border-radius: 8px;
+      padding: 7px 4px;
+      min-height: 38px;
+      font-size: calc(13px * var(--eye-scale));
+      font-weight: 550;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-width: 0;
+      white-space: nowrap;
+      transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--qd-fg);
+      background: var(--qd-pill);
+    }
+
+    .tab-btn.active {
+      color: var(--qd-fg);
+      font-weight: 650;
+      background: color-mix(in srgb, var(--qd-accent) 20%, var(--qd-card-bg));
+      border-color: color-mix(in srgb, var(--qd-accent) 62%, var(--qd-bd));
+      box-shadow: inset 0 -2px 0 var(--qd-accent);
+    }
+
+    .tab-btn.active .ico {
+      color: var(--qd-accent);
+    }
+
+    .tab-lbl {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    @media (max-width: 460px) {
+      .tab-btn {
+        flex-direction: column;
+        gap: 3px;
+        padding: 6px 2px;
+      }
+    }
+    html[data-scale="1.26"] .tab-btn {
+      flex-direction: column;
+      gap: 3px;
+      padding: 6px 2px;
+    }
+
+    .panel {
+      display: none;
+    }
+    .panel.active {
+      display: block;
+    }
+
+    /* Toast / Notice */
+    .toast {
+      display: none;
+      margin-bottom: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: calc(13.5px * var(--eye-scale));
+      line-height: 1.55;
+      border: 1px solid var(--qd-bd);
+      background: var(--qd-card-bg);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .toast.show { display: block; }
+    .toast.ok {
+      border-color: color-mix(in srgb, var(--ok) 48%, var(--qd-bd));
+      background: color-mix(in srgb, var(--ok) 13%, var(--qd-card-bg));
+    }
+    .toast.err {
+      border-color: color-mix(in srgb, var(--err) 52%, var(--qd-bd));
+      background: color-mix(in srgb, var(--err) 13%, var(--qd-card-bg));
+      color: var(--err);
+    }
+    .toast.info {
+      border-color: color-mix(in srgb, var(--qd-accent) 48%, var(--qd-bd));
+      background: color-mix(in srgb, var(--qd-accent) 12%, var(--qd-card-bg));
+    }
+
+    /* Cards & Controls */
+    .card {
+      background: var(--qd-card-bg);
+      border: 1px solid var(--qd-bd);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      min-width: 0;
+      transition: border-color 140ms ease;
+    }
+
+    .card.starred-card {
+      border-color: color-mix(in srgb, var(--qd-gold) 52%, var(--qd-bd));
+      background: color-mix(in srgb, var(--qd-gold) 4%, var(--qd-card-bg));
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+      min-width: 0;
+    }
+
+    .card-title {
+      font-size: calc(15px * var(--eye-scale));
+      font-weight: 650;
+      line-height: 1.45;
+      color: var(--qd-fg);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .sub-note {
+      font-size: calc(12.5px * var(--eye-scale));
+      line-height: 1.52;
+      color: var(--qd-muted);
+      overflow-wrap: anywhere;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 8px;
+      min-width: 0;
+    }
+
+    .toolbar > select,
+    .toolbar > input {
+      flex: 1 1 128px;
+      min-width: 0;
+    }
+
+    .sub-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 6px;
+      border-top: 1px solid var(--qd-bd);
+      min-width: 0;
+    }
+
+    .sub-toolbar-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="number"],
+    input[type="time"],
+    select,
+    textarea {
+      width: 100%;
+      min-width: 0;
+      min-height: 36px;
+      background: var(--qd-input-bg);
+      color: var(--qd-fg);
+      border: 1px solid var(--qd-bd);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: calc(13.5px * var(--eye-scale));
+      font-family: inherit;
+      outline: none;
+      transition: border-color 140ms ease;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 72px;
+      line-height: 1.6;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--qd-accent);
+    }
+
+    button {
+      appearance: none;
+      border: 1px solid var(--qd-pill-bd);
+      background: var(--qd-pill);
+      color: var(--qd-fg);
+      border-radius: 8px;
+      padding: 7px 11px;
+      min-height: 36px;
+      font-size: calc(13px * var(--eye-scale));
+      font-weight: 550;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      max-width: 100%;
+      white-space: nowrap;
+      transition: background 140ms ease, border-color 140ms ease, opacity 140ms ease;
+    }
+    button:hover:not(:disabled) {
+      background: var(--qd-pill-hv);
+    }
+    button:disabled {
+      opacity: 0.48;
+      cursor: default;
+    }
+    button.primary {
+      background: var(--qd-accent);
+      border-color: var(--qd-accent);
+      color: var(--qd-accent-fg);
+      font-weight: 650;
+      min-height: 38px;
+    }
+    button.primary:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+    button.danger {
+      color: var(--err);
+      border-color: color-mix(in srgb, var(--err) 38%, var(--qd-bd));
+    }
+    button.danger:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--err) 14%, transparent);
+    }
+    button.sm {
+      padding: 4px 9px;
+      min-height: 30px;
+      font-size: calc(12.5px * var(--eye-scale));
+      border-radius: 7px;
+    }
+    button.active {
+      border-color: var(--qd-accent);
+      background: color-mix(in srgb, var(--qd-accent) 20%, transparent);
+      font-weight: 650;
+    }
+    button.star-btn.starred {
+      color: var(--qd-gold);
+      border-color: color-mix(in srgb, var(--qd-gold) 55%, var(--qd-bd));
+      background: color-mix(in srgb, var(--qd-gold) 15%, transparent);
+    }
+
+    /* Accessible 44x24 Switch */
+    .switch {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .switch input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
+    .track {
+      width: 44px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--qd-pill);
+      border: 1px solid var(--qd-bd-strong);
+      position: relative;
+      transition: background 150ms ease, border-color 150ms ease;
+    }
+    .thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--qd-fg);
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      transition: transform 150ms ease;
+    }
+    .switch input:checked + .track {
+      background: var(--qd-accent);
+      border-color: var(--qd-accent);
+    }
+    .switch input:checked + .track .thumb {
+      transform: translateX(20px);
+      background: var(--qd-accent-fg);
+    }
+
+    /* Empty State */
+    .empty {
+      text-align: center;
+      padding: 26px 14px;
+      color: var(--qd-muted);
+      border: 1px dashed var(--qd-bd-strong);
+      border-radius: 12px;
+      font-size: calc(13.5px * var(--eye-scale));
+      line-height: 1.65;
+    }
+
+    /* Digest & Group Stat Capsules */
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      font-size: calc(12.5px * var(--eye-scale));
+      color: var(--qd-muted);
+      margin-top: 6px;
+    }
+
+    .pill-stat {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--qd-pill);
+      color: var(--qd-pill-fg);
+      border: 1px solid var(--qd-pill-bd);
+      font-size: calc(12.5px * var(--eye-scale));
+      font-weight: 550;
+      font-variant-numeric: tabular-nums;
+      text-decoration: none;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+
+    .pill-deal {
+      color: var(--warn);
+      border-color: color-mix(in srgb, var(--warn) 45%, var(--qd-pill-bd));
+      background: color-mix(in srgb, var(--warn) 13%, var(--qd-card-bg));
+    }
+
+    .pill-pin {
+      color: var(--qd-gold);
+      border-color: color-mix(in srgb, var(--qd-gold) 48%, var(--qd-pill-bd));
+      background: color-mix(in srgb, var(--qd-gold) 14%, var(--qd-card-bg));
+    }
+
+    /* Magazine Reading Comfort Digest Body */
+    .digest-body {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--qd-bd);
+      display: none;
+      width: 100%;
+      max-width: 68ch;
+      font-size: calc(14.8px * var(--eye-scale));
+      line-height: 1.68;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .digest-body.open {
+      display: block;
+    }
+
+    .digest-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--qd-bd);
+      flex-wrap: wrap;
+    }
+
+    .action-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    /* Safe Markdown Styles (14.8px / 1.68 Magazine Measure) */
+    .md-h {
+      margin: 12px 0 6px;
+      padding-left: 8px;
+      border-left: 3px solid var(--qd-accent);
+      font-size: calc(15.5px * var(--eye-scale));
+      font-weight: 650;
+      line-height: 1.48;
+      color: var(--qd-fg);
+    }
+    .md-h:first-child { margin-top: 0; }
+    .md-p {
+      margin: 6px 0;
+      color: var(--qd-fg);
+      line-height: 1.68;
+    }
+    .md-ul, .md-ol {
+      margin: 6px 0 8px;
+      padding-left: 20px;
+    }
+    .md-ul li, .md-ol li {
+      margin: 5px 0;
+      line-height: 1.68;
+    }
+    .md-quote {
+      margin: 8px 0;
+      padding: 6px 10px;
+      border-left: 3px solid var(--qd-gold);
+      background: var(--qd-pill);
+      border-radius: 0 8px 8px 0;
+      color: var(--qd-muted);
+      line-height: 1.64;
+    }
+    .md-pre {
+      margin: 8px 0;
+      padding: 9px 10px;
+      border-radius: 8px;
+      background: var(--qd-input-bg);
+      border: 1px solid var(--qd-bd);
+      overflow-x: auto;
+      font-size: calc(12.8px * var(--eye-scale));
+      line-height: 1.55;
+    }
+    .digest-body code, .deal-text code {
+      padding: 1.5px 5px;
+      border-radius: 5px;
+      background: var(--qd-pill);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: calc(12.8px * var(--eye-scale));
+    }
+    .digest-body a, .deal-card a {
+      color: var(--qd-accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      overflow-wrap: anywhere;
+      word-break: break-all;
+    }
+    .md-hr {
+      border: none;
+      border-top: 1px solid var(--qd-bd);
+      margin: 10px 0;
+    }
+
+    /* Deal Stream Cards */
+    .deal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+      font-size: calc(12.8px * var(--eye-scale));
+      min-width: 0;
+    }
+    .deal-group {
+      font-weight: 650;
+      color: var(--qd-fg);
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .deal-time {
+      color: var(--qd-muted);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+      font-size: calc(12.5px * var(--eye-scale));
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+    .tag-chip {
+      font-size: calc(12.5px * var(--eye-scale));
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 550;
+      border: 1px solid color-mix(in srgb, var(--warn) 45%, var(--qd-bd));
+      background: color-mix(in srgb, var(--warn) 14%, transparent);
+      color: var(--warn);
+    }
+    .tag-chip.link {
+      border-color: color-mix(in srgb, var(--qd-accent) 45%, var(--qd-bd));
+      background: color-mix(in srgb, var(--qd-accent) 14%, transparent);
+      color: var(--qd-accent);
+    }
+    .tag-chip.tech {
+      border-color: color-mix(in srgb, var(--ok) 45%, var(--qd-bd));
+      background: color-mix(in srgb, var(--ok) 14%, transparent);
+      color: var(--ok);
+    }
+    .deal-text {
+      font-size: calc(14.8px * var(--eye-scale));
+      line-height: 1.68;
+      max-width: 68ch;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .deal-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .deal-foot {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px dashed var(--qd-bd);
+    }
+
+    /* Group Management */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 7px;
+    }
+
+    .sync-drawer {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--qd-bd);
+    }
+    .sync-drawer.open { display: block; }
+    .sync-list {
+      max-height: 230px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .sync-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      background: var(--qd-input-bg);
+      border: 1px solid var(--qd-bd);
+      min-width: 0;
+    }
+    .sync-info {
+      min-width: 0;
+      flex: 1 1 140px;
+    }
+    .sync-name {
+      font-size: calc(13.8px * var(--eye-scale));
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .sync-sub {
+      font-size: calc(12.5px * var(--eye-scale));
+      color: var(--qd-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .group-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+    .group-title {
+      font-weight: 650;
+      font-size: calc(15px * var(--eye-scale));
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .group-id {
+      font-size: calc(12.5px * var(--eye-scale));
+      color: var(--qd-muted);
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+      overflow-wrap: anywhere;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+    }
+
+    /* Collapsible OneBot Low-Frequency Drawer */
+    .drawer-head-btn {
+      width: 100%;
+      appearance: none;
+      background: transparent;
+      border: none;
+      padding: 0;
+      min-height: 34px;
+      color: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .drawer-head-btn:hover {
+      background: transparent;
+    }
+    .drawer-chevron {
+      transition: transform 160ms ease;
+    }
+    .drawer-card.open .drawer-chevron {
+      transform: rotate(180deg);
+    }
+    .drawer-body {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--qd-bd);
+    }
+    .drawer-card.open .drawer-body {
+      display: block;
+    }
+
+    /* Settings Fields */
+    .field {
+      margin-bottom: 10px;
+    }
+    .field:last-child { margin-bottom: 0; }
+    .field-lbl {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: calc(13px * var(--eye-scale));
+      color: var(--qd-muted);
+      margin-bottom: 5px;
+    }
+    .inline-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      min-width: 0;
+    }
+    .inline-row > input {
+      flex: 1 1 150px;
+    }
+    .code-box {
+      margin-top: 6px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      background: var(--qd-input-bg);
+      border: 1px dashed var(--qd-bd-strong);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: calc(12.5px * var(--eye-scale));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-width: 0;
+    }
+    .code-box span {
+      min-width: 0;
+      overflow-wrap: anywhere;
+      word-break: break-all;
+    }
+    .seg {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .seg button {
+      flex: 1 1 120px;
+    }
+    .num-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+      gap: 7px;
+    }
+
+    details.guide {
+      background: var(--qd-card-bg);
+      border: 1px solid var(--qd-bd);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 64px;
+    }
+    details.guide summary {
+      cursor: pointer;
+      font-weight: 650;
+      font-size: calc(14px * var(--eye-scale));
+      user-select: none;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    details.guide summary::-webkit-details-marker { display: none; }
+    .guide-body {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--qd-bd);
+      font-size: calc(13.5px * var(--eye-scale));
+      line-height: 1.65;
+      color: var(--qd-muted);
+    }
+    .guide-body ol {
+      margin: 6px 0 8px;
+      padding-left: 20px;
+    }
+    .guide-body li {
+      margin: 6px 0;
+    }
+    .guide-body code {
+      color: var(--qd-fg);
+      background: var(--qd-pill);
+      padding: 1.5px 5px;
+      border-radius: 5px;
+      font-size: calc(12.5px * var(--eye-scale));
+      overflow-wrap: anywhere;
+    }
+
+    .sticky-save {
+      position: sticky;
+      bottom: 8px;
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 11px;
+      background: color-mix(in srgb, var(--qd-card-bg) 95%, var(--qd-bg));
+      border: 1px solid color-mix(in srgb, var(--qd-accent) 48%, var(--qd-bd));
+      backdrop-filter: blur(10px);
+      box-shadow: var(--qd-shadow);
+    }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+
+    /* Clickable Top Status Capsule */
+    button.badge-btn {
+      min-height: 28px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: calc(12.5px * var(--eye-scale));
+      font-weight: 550;
+      background: var(--qd-pill);
+      color: var(--qd-pill-fg);
+      border: 1px solid var(--qd-pill-bd);
+      cursor: pointer;
+    }
+    button.badge-btn:hover:not(:disabled) {
+      background: var(--qd-pill-hv);
+      border-color: var(--qd-bd-strong);
+    }
+    button.badge-btn.alert-warn {
+      border-color: color-mix(in srgb, var(--warn) 50%, var(--qd-pill-bd));
+      background: color-mix(in srgb, var(--warn) 12%, var(--qd-card-bg));
+    }
+    button.badge-btn.alert-err {
+      border-color: color-mix(in srgb, var(--err) 52%, var(--qd-pill-bd));
+      background: color-mix(in srgb, var(--err) 12%, var(--qd-card-bg));
+    }
+
+    /* All-Tab Pinned NapCat & OneBot Self-Healing Diagnostic Card */
+    .diag-card {
+      background: var(--qd-card-bg);
+      border: 1px solid var(--qd-bd-strong);
+      border-left: 4px solid var(--warn);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      min-width: 0;
+      max-width: 100%;
+      box-shadow: var(--qd-shadow);
+    }
+    .diag-card[hidden] {
+      display: none !important;
+    }
+    .diag-card.sev-err {
+      border-color: color-mix(in srgb, var(--err) 42%, var(--qd-bd));
+      border-left-color: var(--err);
+      background: color-mix(in srgb, var(--err) 6%, var(--qd-card-bg));
+    }
+    .diag-card.sev-warn {
+      border-color: color-mix(in srgb, var(--warn) 44%, var(--qd-bd));
+      border-left-color: var(--warn);
+      background: color-mix(in srgb, var(--warn) 6%, var(--qd-card-bg));
+    }
+
+    .diag-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-width: 0;
+    }
+    .diag-title {
+      font-size: calc(14.5px * var(--eye-scale));
+      font-weight: 650;
+      line-height: 1.45;
+      color: var(--qd-fg);
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      min-width: 0;
+      flex: 1 1 180px;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .diag-title .ico {
+      margin-top: 3px;
+    }
+    .diag-card.sev-err .diag-title .ico { color: var(--err); }
+    .diag-card.sev-warn .diag-title .ico { color: var(--warn); }
+
+    .diag-desc {
+      margin-top: 6px;
+      font-size: calc(13px * var(--eye-scale));
+      line-height: 1.56;
+      color: var(--qd-muted);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .diag-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-top: 8px;
+      min-width: 0;
+    }
+    .diag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 7px;
+      font-size: calc(12.5px * var(--eye-scale));
+      font-weight: 550;
+      line-height: 1.42;
+      font-variant-numeric: tabular-nums;
+      background: var(--qd-pill);
+      color: var(--qd-pill-fg);
+      border: 1px solid var(--qd-pill-bd);
+      max-width: 100%;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .diag-chip.err {
+      color: var(--err);
+      border-color: color-mix(in srgb, var(--err) 45%, var(--qd-pill-bd));
+      background: color-mix(in srgb, var(--err) 11%, var(--qd-card-bg));
+    }
+    .diag-chip.warn {
+      color: var(--warn);
+      border-color: color-mix(in srgb, var(--warn) 45%, var(--qd-pill-bd));
+      background: color-mix(in srgb, var(--warn) 11%, var(--qd-card-bg));
+    }
+
+    .diag-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-top: 10px;
+      min-width: 0;
+    }
+    .diag-actions button,
+    .diag-actions a.btn-link {
+      white-space: normal;
+      text-align: center;
+      line-height: 1.35;
+      height: auto;
+      min-height: 34px;
+      max-width: 100%;
+    }
+    a.btn-link {
+      appearance: none;
+      border: 1px solid var(--qd-pill-bd);
+      background: var(--qd-pill);
+      color: var(--qd-fg);
+      border-radius: 7px;
+      padding: 4px 9px;
+      font-size: calc(12.5px * var(--eye-scale));
+      font-weight: 550;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background 140ms ease, border-color 140ms ease;
+    }
+    a.btn-link:hover {
+      background: var(--qd-pill-hv);
+      border-color: var(--qd-bd-strong);
+    }
+
+    .qr-drawer {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--qd-elev-bg);
+      border: 1px solid var(--qd-bd);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      min-width: 0;
+    }
+    .qr-drawer[hidden] {
+      display: none !important;
+    }
+    .qr-box {
+      width: 164px;
+      height: 164px;
+      max-width: 100%;
+      padding: 8px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin: 0 auto;
+    }
+    .qr-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      image-rendering: crisp-edges;
+    }
+    .qr-placeholder {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #374151;
+      text-align: center;
+      padding: 6px;
+    }
+    .qr-info {
+      flex: 1 1 165px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .qr-step {
+      font-size: calc(13.5px * var(--eye-scale));
+      font-weight: 650;
+      line-height: 1.45;
+      color: var(--qd-fg);
+      overflow-wrap: anywhere;
+    }
+    .qr-step.scanned {
+      color: var(--qd-accent);
+    }
+    .qr-hint {
+      font-size: calc(12.5px * var(--eye-scale));
+      line-height: 1.52;
+      color: var(--qd-muted);
+      overflow-wrap: anywhere;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="top-bar">
+      <div class="brand">
+        <svg class="ico ico-brand" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <circle cx="12" cy="12" r="4.5" />
+          <path d="M12 3v3M21 12h-3M12 12l5.5-5.5" />
+        </svg>
+        <span class="brand-title">QQ 群干货与羊毛雷达</span>
+      </div>
+      <div class="status-badges">
+        <button type="button" class="badge badge-btn" id="obBadge" title="OneBot 连接状态（点击查看诊断或刷新）">
+          <span class="dot off" id="obDot"></span>
+          <span id="obText">未连接</span>
+        </button>
+        <span class="badge" id="statBadge" title="本地消息与羊毛统计">0 条</span>
+      </div>
+    </div>
+
+    <!-- Optical Sanctuary Controls: 3 Anti-Glare Themes + 3 Myopia Font Scales -->
+    <div class="optics-bar" role="region" aria-label="护眼光学设置">
+      <div class="optics-group" id="themeSwitchGroup" role="group" aria-label="防眩光学主题">
+        <button type="button" class="opt-pill active" data-theme-val="obsidian" title="温润暗曜主题（低眩光暖底）">
+          <span class="swatch-dot swatch-obsidian"></span><span>暗曜</span>
+        </button>
+        <button type="button" class="opt-pill" data-theme-val="pine" title="护眼松烟主题（深林低蓝光）">
+          <span class="swatch-dot swatch-pine"></span><span>松烟</span>
+        </button>
+        <button type="button" class="opt-pill" data-theme-val="paper" title="宣纸柔光主题（日间无白刺眼）">
+          <span class="swatch-dot swatch-paper"></span><span>宣纸</span>
+        </button>
+      </div>
+      <div class="optics-group" id="scaleSwitchGroup" role="group" aria-label="护眼字号档位">
+        <span class="optics-lbl">字号</span>
+        <button type="button" class="opt-pill active" data-scale-val="1">100%</button>
+        <button type="button" class="opt-pill" data-scale-val="1.12">112%</button>
+        <button type="button" class="opt-pill" data-scale-val="1.26">126%</button>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="digests" role="tab" aria-selected="true">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16.5a1.5 1.5 0 0 1-1.5 1.5H6.5A2.5 2.5 0 0 1 4 18.5v-13Z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
+        <span class="tab-lbl">日报汇总</span>
+      </button>
+      <button class="tab-btn" data-tab="deals" role="tab" aria-selected="false">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z"/><circle cx="7" cy="7" r="1.5"/></svg>
+        <span class="tab-lbl">实时羊毛</span>
+      </button>
+      <button class="tab-btn" data-tab="groups" role="tab" aria-selected="false">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span class="tab-lbl">指定群聊</span>
+      </button>
+      <button class="tab-btn" data-tab="settings" role="tab" aria-selected="false">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg>
+        <span class="tab-lbl">连接与模型</span>
+      </button>
+    </div>
+
+    <!-- All-Tab Pinned Self-Healing NapCat & OneBot Diagnostic Card -->
+    <div id="napcatDiagBanner" class="diag-card sev-warn" role="region" aria-label="OneBot 与 NapCat 诊断自愈面板" hidden>
+      <div class="diag-head">
+        <div class="diag-title" id="diagTitle"></div>
+      </div>
+      <div class="diag-desc" id="diagDesc"></div>
+      <div class="diag-meta" id="diagMeta"></div>
+      <div class="diag-actions" id="diagActions"></div>
+      <div id="diagQrDrawer" class="qr-drawer" hidden>
+        <div class="qr-box" id="diagQrBox">
+          <div class="qr-placeholder" id="diagQrPlaceholder">正在读取本地二维码…</div>
+          <img id="diagQrImg" alt="NapCat QQ 登录二维码" hidden />
+        </div>
+        <div class="qr-info">
+          <div class="qr-step" id="diagQrStep">步骤 1/3 · 等待手机 QQ 扫码</div>
+          <div class="qr-hint" id="diagQrHint">请使用目标 QQ 手机端扫描左侧二维码，并在手机上点击确认登录。扫码成功后将亚秒级自动重连 OneBot。</div>
+          <div class="btn-row" style="margin-top:4px;">
+            <button type="button" class="sm primary" id="btnRefreshQr">刷新二维码</button>
+            <button type="button" class="sm" id="btnCloseQr">收起二维码</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="toastBox" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- TAB 1: 日报汇总 -->
+    <section id="panel-digests" class="panel active">
+      <div class="card">
+        <div class="toolbar">
+          <select id="digestGroupFilter" aria-label="按群筛选日报">
+            <option value="all">全部监控群</option>
+          </select>
+          <select id="digestLookbackSelect" aria-label="汇总时间范围">
+            <option value="">仅增量新消息</option>
+            <option value="180">最近 3 小时</option>
+            <option value="360">最近 6 小时</option>
+            <option value="720">最近 12 小时</option>
+            <option value="1440">最近 24 小时</option>
+          </select>
+          <button id="btnRunDigest" class="primary">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/></svg>
+            <span>立即汇总</span>
+          </button>
+          <button id="btnRefreshDigests" title="刷新日报列表">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+            <span>刷新</span>
+          </button>
+        </div>
+        <div class="sub-toolbar">
+          <div id="digestStatusBar" class="sub-note">自动汇总未开启 · 可点击「立即汇总」手动生成</div>
+          <div class="sub-toolbar-actions">
+            <button id="btnStarFilterDigests" type="button" class="sm star-btn" title="筛选已星标收藏的日报（默认自动星标置顶）"></button>
+            <button id="btnExportAllDigests" type="button" class="sm" title="将当前列表中的日报批量离线导出为 Markdown (.md)">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>导出 .md</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="digestList"></div>
+    </section>
+
+    <!-- TAB 2: 实时羊毛 -->
+    <section id="panel-deals" class="panel">
+      <div class="card">
+        <div class="toolbar">
+          <select id="dealGroupFilter" aria-label="按群筛选羊毛">
+            <option value="all">全部监控群</option>
+          </select>
+          <input id="dealSearchInput" type="text" placeholder="搜关键词 / 发送人 / 链接…" />
+          <button id="btnRefreshDeals">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+            <span>刷新</span>
+          </button>
+        </div>
+        <div class="sub-toolbar">
+          <span id="dealCountHint" class="sub-note">共 0 条命中记录</span>
+          <div class="sub-toolbar-actions">
+            <button id="btnStarFilterDeals" type="button" class="sm star-btn" title="筛选已星标收藏的线报（默认自动星标置顶）"></button>
+            <button id="btnExportDealsMd" type="button" class="sm" title="将当前线报离线导出为 Markdown (.md)">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>导出 .md</span>
+            </button>
+            <button id="btnClearAllMsgs" class="sm danger" title="清空本地缓存的原始群消息（不影响已生成的日报）">清空消息库</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="dealList"></div>
+    </section>
+
+    <!-- TAB 3: 指定群聊 -->
+    <section id="panel-groups" class="panel">
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+            <span>添加监控群聊（白名单）</span>
+          </span>
+          <button id="btnSyncGroups" class="primary sm">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+            <span>从 OneBot 同步群列表</span>
+          </button>
+        </div>
+        <div class="form-grid">
+          <input id="inputNewGroupId" type="text" placeholder="QQ 群号（必填，如 123456789）" />
+          <input id="inputNewGroupRemark" type="text" placeholder="备注名称（可选，如 AI 交流群）" />
+        </div>
+        <div class="btn-row" style="justify-content:space-between;align-items:center;">
+          <span class="sub-note">非白名单群与私聊消息一律静默忽略、绝不落库</span>
+          <button id="btnAddGroup">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>添加群聊</span>
+          </button>
+        </div>
+
+        <div id="syncDrawer" class="sync-drawer">
+          <div class="inline-row">
+            <input id="syncFilterInput" type="text" placeholder="筛选同步到的 QQ 群名称或群号…" />
+            <button id="btnCloseSyncDrawer" class="sm">收起</button>
+          </div>
+          <div id="syncGroupList" class="sync-list"></div>
+        </div>
+      </div>
+
+      <div id="watchedGroupList"></div>
+    </section>
+
+    <!-- TAB 4: 连接与模型 -->
+    <section id="panel-settings" class="panel">
+      <!-- OneBot 低频连接配置折叠抽屉 -->
+      <div class="card drawer-card" id="onebotDrawerCard">
+        <button type="button" class="drawer-head-btn" id="btnToggleOnebotDrawer" aria-expanded="false">
+          <span class="card-title">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a6 6 0 0 1-12 0V8Z"/></svg>
+            <span>OneBot v11 低频连接抽屉</span>
+          </span>
+          <span style="display:inline-flex;align-items:center;gap:6px;min-width:0;max-width:100%;">
+            <span id="obDetailStatus" class="sub-note">离线</span>
+            <span class="pill-stat">
+              <span id="onebotDrawerHint">展开</span>
+              <svg class="ico drawer-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </span>
+        </button>
+
+        <div class="drawer-body" id="onebotDrawerBody">
+          <div class="field">
+            <div class="field-lbl"><span>正向 WebSocket 地址</span></div>
+            <input id="cfgObWsUrl" type="text" placeholder="ws://127.0.0.1:3001" />
+          </div>
+
+          <div class="field">
+            <div class="field-lbl"><span>HTTP API 地址（用于拉群列表与补录历史）</span></div>
+            <input id="cfgObHttpUrl" type="text" placeholder="http://127.0.0.1:3000" />
+          </div>
+
+          <div class="field">
+            <div class="field-lbl">
+              <span>Access Token</span>
+              <span id="tokenStateHint" class="sub-note">未设置</span>
+            </div>
+            <div class="inline-row">
+              <input id="cfgObToken" type="password" autocomplete="off" placeholder="留空保持不变" />
+              <button id="btnClearObToken" type="button" class="sm">清除</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-lbl">
+              <span>反向 WebSocket 服务端（可选，仅绑 127.0.0.1）</span>
+              <label class="switch">
+                <input id="cfgRevWsEnabled" type="checkbox" />
+                <span class="track"><span class="thumb"></span></span>
+              </label>
+            </div>
+            <div id="revWsBox" style="display:none;margin-top:8px;">
+              <div class="inline-row">
+                <span class="sub-note" style="flex-shrink:0;">监听端口</span>
+                <input id="cfgRevWsPort" type="number" min="1024" max="65535" value="3011" style="max-width:120px;" />
+              </div>
+              <div class="code-box">
+                <span id="revWsEndpointText">ws://127.0.0.1:3011/onebot/v11/ws</span>
+                <button id="btnCopyRevWs" type="button" class="sm">复制</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="btn-row" style="align-items:center;">
+            <button id="btnTestOnebot" type="button">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <span>测试连接</span>
+            </button>
+            <span id="onebotTestResult" class="sub-note"></span>
+          </div>
+
+          <div class="field" style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--qd-bd);">
+            <div class="field-lbl"><span>NapCat WebUI 地址（可选，留空自动探测本机端口）</span></div>
+            <input id="cfgNcWebuiUrl" type="text" placeholder="http://127.0.0.1:6099/webui" />
+          </div>
+
+          <div class="field">
+            <div class="field-lbl"><span>目标诊断 QQ 号（可选，留空读取 webui.json / 快捷列表）</span></div>
+            <input id="cfgNcTargetUin" type="text" placeholder="例如 123456789" />
+          </div>
+
+          <div class="field">
+            <div class="field-lbl"><span>NapCat webui.json 路径（可选，留空自动探测常见安装目录）</span></div>
+            <input id="cfgNcConfigPath" type="text" placeholder="例如 <NapCat目录>\NapCat.Shell\config\webui.json" />
+          </div>
+
+          <div class="field">
+            <div class="field-lbl"><span>NapCat 一键静默启动脚本路径（可选）</span></div>
+            <input id="cfgNcAutoStartPath" type="text" placeholder="例如 <NapCat目录>\NapCat-AutoStart.vbs" />
+          </div>
+
+          <div class="field">
+            <div class="field-lbl">
+              <span>NapCat WebUI Token（可选，留空自动从 webui.json 读取）</span>
+              <span id="ncTokenStateHint" class="sub-note">未单独配置</span>
+            </div>
+            <div class="inline-row">
+              <input id="cfgNcWebuiToken" type="password" autocomplete="off" placeholder="留空自动读取 webui.json 或保持不变" />
+              <button id="btnClearNcToken" type="button" class="sm">清除</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 后台模型区 -->
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+            <span>后台摘要模型（OpenAI 兼容）</span>
+          </span>
+        </div>
+
+        <div class="field">
+          <div class="field-lbl">
+            <span>Base URL</span>
+            <button id="btnDetectMagpie" type="button" class="sm">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <span>探测本机 Magpie 地址</span>
+            </button>
+          </div>
+          <input id="cfgLlmBaseUrl" type="text" placeholder="http://127.0.0.1:3425/v1 或 https://api.openai.com/v1" />
+        </div>
+
+        <div class="field">
+          <div class="field-lbl">
+            <span>API Key</span>
+            <span id="apiKeyStateHint" class="sub-note">未设置</span>
+          </div>
+          <div class="inline-row">
+            <input id="cfgLlmApiKey" type="password" autocomplete="off" placeholder="本地免密网关可留空；已配置时留空保持不变" />
+            <button id="btnClearApiKey" type="button" class="sm">清除</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-lbl"><span>Model 名称</span></div>
+          <input id="cfgLlmModel" type="text" placeholder="trae-cn/deepseek-v4.1-flash-max / group/deepseek-v4-1-flash" />
+        </div>
+
+        <div class="field">
+          <div class="field-lbl"><span>思考强度（reasoning_effort）</span></div>
+          <select id="cfgLlmEffort">
+            <option value="">默认（不指定）</option>
+            <option value="low">low（轻度）</option>
+            <option value="medium">medium（中等）</option>
+            <option value="high">high（高）</option>
+            <option value="xhigh">xhigh（极高）</option>
+            <option value="max">max（最高）</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <div class="field-lbl"><span>自定义关注重点提示词（可选）</span></div>
+          <textarea id="cfgLlmFocus" rows="2" placeholder="例如：重点提取 AI 编程工具限免、API 羊毛、开源新项目与避坑结论…"></textarea>
+        </div>
+
+        <div class="btn-row" style="align-items:center;">
+          <button id="btnTestLlm" type="button">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2v7.31l-4.89 8.15A2 2 0 0 0 6.83 20.5h10.34a2 2 0 0 0 1.72-3.04L14 9.31V2"/><path d="M8.5 2h7M7 16h10"/></svg>
+            <span>测试模型</span>
+          </button>
+          <span id="llmTestResult" class="sub-note"></span>
+        </div>
+      </div>
+
+      <!-- 定时与雷达区 -->
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+            <span>定时汇总与羊毛雷达</span>
+          </span>
+          <label class="switch" title="定时自动汇总总开关">
+            <input id="cfgSchedEnabled" type="checkbox" />
+            <span class="track"><span class="thumb"></span></span>
+          </label>
+        </div>
+
+        <div class="field">
+          <div class="field-lbl"><span>触发模式</span></div>
+          <div class="seg" id="segSchedMode">
+            <button type="button" data-mode="interval" class="active">按间隔分钟</button>
+            <button type="button" data-mode="daily">每日定点 HH:MM</button>
+          </div>
+        </div>
+
+        <div class="field" id="fieldIntervalMinutes">
+          <div class="field-lbl"><span>定时间隔（分钟，最小 5 分钟）</span></div>
+          <input id="cfgIntervalMin" type="number" min="5" max="1440" value="180" />
+        </div>
+
+        <div class="field" id="fieldDailyTime" style="display:none;">
+          <div class="field-lbl"><span>每日汇总时间（本地时间 HH:MM）</span></div>
+          <input id="cfgDailyTime" type="time" value="21:00" />
+        </div>
+
+        <div class="field">
+          <div class="num-grid">
+            <div>
+              <div class="field-lbl"><span>最少消息阈值</span></div>
+              <input id="cfgMinMsgs" type="number" min="1" max="500" value="8" />
+            </div>
+            <div>
+              <div class="field-lbl"><span>回溯分钟数</span></div>
+              <input id="cfgLookbackMin" type="number" min="15" max="10080" value="360" />
+            </div>
+            <div>
+              <div class="field-lbl"><span>保留天数</span></div>
+              <input id="cfgRetentionDays" type="number" min="1" max="365" value="14" />
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-lbl"><span>实时羊毛关键词（逗号或换行分隔）</span></div>
+          <textarea id="cfgDealKeywords" rows="3" placeholder="羊毛, 神价, 免单, 领券, 白嫖, 限免, 0元, 邀请码, 开源"></textarea>
+        </div>
+      </div>
+
+      <!-- 折叠接入指南 -->
+      <details class="guide">
+        <summary>
+          <span style="display:inline-flex;align-items:center;gap:6px;">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <span>2 分钟接上 NapCat / OneBot 指南</span>
+          </span>
+          <span class="sub-note">展开阅读</span>
+        </summary>
+        <div class="guide-body">
+          <p style="margin:0 0 6px;"><strong>安全风控建议</strong>：优先使用 <strong>QQ 小号</strong> 挂在常用群做只读收信，不主动群发消息，安全稳定。</p>
+          <ol>
+            <li><strong>NapCatQQ</strong>：打开 WebUI「网络配置」新建 <code>Websocket服务器(正向WS)</code> 端口填 <code>3001</code>，新建 <code>HTTP服务器</code> 端口填 <code>3000</code>；如设了 Token 同步填入上方 Access Token。</li>
+            <li><strong>LLOneBot</strong>：在设置中开启正向 WebSocket（<code>3001</code>）与 HTTP 服务（<code>3000</code>）。</li>
+            <li><strong>Lagrange.OneBot</strong>：在 <code>appsettings.json</code> 配置 <code>ForwardWebSocket</code>（Port <code>3001</code>）与 <code>Http</code>（Port <code>3000</code>）。</li>
+            <li><strong>反向 WS 方式（可选）</strong>：开启上方「反向 WebSocket 服务端」，在客户端新建反向 WS 并填入 <code id="guideRevWsCode">ws://127.0.0.1:3011/onebot/v11/ws</code>（补录历史与拉群列表仍建议开启 HTTP <code>3000</code>）。</li>
+          </ol>
+        </div>
+      </details>
+
+      <div class="sticky-save">
+        <span id="dirtyHint" class="sub-note">配置已同步</span>
+        <button id="btnSaveSettings" type="button" class="primary">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          <span>保存配置</span>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    const OPTICS_STORAGE_KEY = 'agy_qq_digest_optics_v2';
+    const STARS_STORAGE_KEY = 'agy_qq_digest_stars_v2';
+
+    const SVG_PATHS = {
+      star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+      copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+      check: '<polyline points="20 6 9 17 4 12"/>',
+      download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+      trash: '<polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+      msg: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+      deal: '<path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z"/><circle cx="7" cy="7" r="1.5"/>',
+      users: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>',
+      cpu: '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/>',
+      warn: '<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+      link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+      inbox: '<polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
+      sparkle: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/>',
+      sync: '<path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/>',
+      save: '<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>',
+      chevDown: '<polyline points="6 9 12 15 18 9"/>',
+      chevUp: '<polyline points="18 15 12 9 6 15"/>',
+      qr: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 18v3"/>',
+      zap: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+      play: '<polygon points="6 4 20 12 6 20 6 4"/>',
+      ext: '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>',
+      clock: '<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/>',
+      shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>',
+    };
+
+    function svgIcon(name, filled = false) {
+      const p = SVG_PATHS[name] || SVG_PATHS.sparkle;
+      return `<svg class="ico${filled ? ' filled' : ''}" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+    }
+
+    let appState = null;
+    let activeTab = 'digests';
+    let schedMode = 'interval';
+    let pendingClearAccessToken = false;
+    let pendingClearApiKey = false;
+    let pendingClearWebuiToken = false;
+    let settingsDirty = false;
+    let syncedOnebotGroups = [];
+    const expandedDigestIds = new Set();
+    let initialExpandedApplied = false;
+    let dealSearchTimer = null;
+    let toastTimer = null;
+
+    let currentDigestsCache = [];
+    let currentDealsCache = [];
+    let filterStarredDigestsOnly = false;
+    let filterStarredDealsOnly = false;
+    let onebotDrawerToggledByUser = false;
+
+    // Self-healing NapCat & OneBot diagnostic UI state
+    let wasOnebotDisconnected = false;
+    let qrDrawerOpen = false;
+    let qrPollTimer = null;
+    let qrPollStartedAt = 0;
+    let qrPollInFlight = false;
+    let lastQrImageDataUrl = '';
+    let diagActionBusy = '';
+    let postActionFollowTimer = null;
+    const QR_POLL_INTERVAL_MS = 2200;
+    const QR_POLL_MAX_MS = 180_000;
+
+    const opticsPrefs = {
+      theme: 'obsidian',
+      scale: '1',
+    };
+
+    const starStore = {
+      digests: {},
+      deals: {},
+    };
+
+    function loadOpticsPrefs() {
+      try {
+        const raw = window.localStorage.getItem(OPTICS_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && ['obsidian', 'pine', 'paper'].includes(parsed.theme)) {
+            opticsPrefs.theme = parsed.theme;
+          }
+          if (parsed && ['1', '1.12', '1.26'].includes(String(parsed.scale))) {
+            opticsPrefs.scale = String(parsed.scale);
+          }
+        }
+      } catch (err) {
+        console.warn('[agy-qq-digest] localStorage optics read fallback:', err?.message || err);
+      }
+      applyOpticsPrefs(false);
+    }
+
+    function applyOpticsPrefs(persist = true) {
+      const root = document.documentElement;
+      root.setAttribute('data-theme', opticsPrefs.theme);
+      root.setAttribute('data-scale', opticsPrefs.scale);
+      root.style.setProperty('--eye-scale', opticsPrefs.scale);
+
+      for (const btn of document.querySelectorAll('[data-theme-val]')) {
+        btn.classList.toggle('active', btn.dataset.themeVal === opticsPrefs.theme);
+      }
+      for (const btn of document.querySelectorAll('[data-scale-val]')) {
+        btn.classList.toggle('active', btn.dataset.scaleVal === opticsPrefs.scale);
+      }
+
+      if (persist) {
+        try {
+          window.localStorage.setItem(OPTICS_STORAGE_KEY, JSON.stringify(opticsPrefs));
+        } catch (err) {
+          console.warn('[agy-qq-digest] localStorage optics write fallback:', err?.message || err);
+        }
+      }
+    }
+
+    function loadStarStore() {
+      try {
+        const raw = window.localStorage.getItem(STARS_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            if (parsed.digests && typeof parsed.digests === 'object') starStore.digests = parsed.digests;
+            if (parsed.deals && typeof parsed.deals === 'object') starStore.deals = parsed.deals;
+          }
+        }
+      } catch (err) {
+        console.warn('[agy-qq-digest] localStorage stars read fallback:', err?.message || err);
+      }
+      updateStarFilterButtons();
+    }
+
+    function persistStarStore() {
+      try {
+        window.localStorage.setItem(STARS_STORAGE_KEY, JSON.stringify(starStore));
+      } catch (err) {
+        console.warn('[agy-qq-digest] localStorage stars write fallback:', err?.message || err);
+      }
+      updateStarFilterButtons();
+    }
+
+    function digestStarKey(item) {
+      return String(item?.id ?? '');
+    }
+
+    function dealStarKey(item) {
+      if (item?.id != null) return `id:${item.id}`;
+      return `sig:${item?.groupId || ''}:${item?.timestampMs || 0}`;
+    }
+
+    function updateStarFilterButtons() {
+      const dCount = Object.keys(starStore.digests).length;
+      const dealCount = Object.keys(starStore.deals).length;
+      const btnD = $('btnStarFilterDigests');
+      if (btnD) {
+        btnD.classList.toggle('starred', filterStarredDigestsOnly);
+        btnD.innerHTML = `${svgIcon('star', filterStarredDigestsOnly)}<span>仅看星标 (${dCount})</span>`;
+      }
+      const btnDeal = $('btnStarFilterDeals');
+      if (btnDeal) {
+        btnDeal.classList.toggle('starred', filterStarredDealsOnly);
+        btnDeal.innerHTML = `${svgIcon('star', filterStarredDealsOnly)}<span>仅看星标 (${dealCount})</span>`;
+      }
+    }
+
+    function setOnebotDrawerOpen(open) {
+      const card = $('onebotDrawerCard');
+      const btn = $('btnToggleOnebotDrawer');
+      const hint = $('onebotDrawerHint');
+      if (!card || !btn || !hint) return;
+      card.classList.toggle('open', Boolean(open));
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      hint.textContent = open ? '收起' : '展开';
+    }
+
+    async function copyTextReliable(text) {
+      const val = String(text ?? '');
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          await navigator.clipboard.writeText(val);
+          return true;
+        } catch (err) {
+          console.warn('[agy-qq-digest] clipboard API fallback:', err?.message || err);
+        }
+      }
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = val;
+        ta.setAttribute('readonly', 'true');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        ta.style.pointerEvents = 'none';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        ta.remove();
+        return Boolean(ok);
+      } catch (err) {
+        console.warn('[agy-qq-digest] execCommand copy failed:', err?.message || err);
+        return false;
+      }
+    }
+
+    function downloadMarkdown(filename, content) {
+      try {
+        const safeName = String(filename || 'qq-digest.md').replace(/[<>:"/\\|?*\x00-\x1f]+/g, '-');
+        const blob = new Blob([String(content ?? '')], { type: 'text/markdown;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = safeName.endsWith('.md') ? safeName : `${safeName}.md`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1200);
+        showToast(`已导出 Markdown 文件：${link.download}`, 'ok', 2800);
+      } catch (err) {
+        showToast(`导出失败：${err?.message || err}`, 'err');
+      }
+    }
+
+    function formatDigestExportMarkdown(item) {
+      const title = item.title || `${item.groupName || item.groupId} 群聊日报`;
+      const range = fmtRange(item.sinceMs, item.untilMs) || fmtTime(item.createdTs);
+      const header = [
+        `# ${title}`,
+        '',
+        `> 群聊：${item.groupName || `群 ${item.groupId}`} (${item.groupId})`,
+        `> 时间窗口：${range} | 消息数：${Number(item.messageCount || 0)} | 羊毛命中：${Number(item.dealCount || 0)}${item.model ? ` | 模型：${item.model}` : ''}`,
+        '',
+      ].join('\n');
+      return `${header}${(item.markdown || '').trim()}\n`;
+    }
+
+    function formatDealPlainCopy(item) {
+      const lines = [
+        `【${item.groupName || `群 ${item.groupId}`}】${item.senderName || item.senderId || '群友'} (${fmtTime(item.timestampMs)})`,
+      ];
+      if (Array.isArray(item.dealTags) && item.dealTags.length > 0) {
+        lines.push(`标签：${item.dealTags.map((t) => `#${t}`).join(' ')}`);
+      }
+      lines.push(String(item.cleanText || '').trim());
+      const extraUrls = (Array.isArray(item.urls) ? item.urls : [])
+        .map((u) => safeHttpUrl(u))
+        .filter((u) => u && !String(item.cleanText || '').includes(u));
+      if (extraUrls.length > 0) {
+        lines.push(`链接：${extraUrls.join(' ')}`);
+      }
+      return lines.filter(Boolean).join('\n');
+    }
+
+    async function api(route, payload = {}) {
+      if (!window.sidecar || typeof window.sidecar.fetch !== 'function') {
+        return { ok: false, error: 'Sidecar 桥接未就绪 (window.sidecar.fetch unavailable)' };
+      }
+      const res = await window.sidecar.fetch(route, {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      });
+      const text = await res.text();
+      let data = null;
+      if (text) {
+        try {
+          data = JSON.parse(text);
+        } catch (err) {
+          void err;
+          data = null;
+        }
+      }
+      if (!res.ok) {
+        const errMsg =
+          (data && typeof data === 'object' && (data.error || data.message)) ||
+          text.trim().slice(0, 160) ||
+          `HTTP ${res.status}`;
+        return { ok: false, status: res.status, error: `请求失败 (${res.status}): ${errMsg}` };
+      }
+      return data && typeof data === 'object' ? data : { ok: false, error: '服务端返回格式异常' };
+    }
+
+    function escapeHtml(raw) {
+      return String(raw ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function safeHttpUrl(raw) {
+      try {
+        const u = new URL(String(raw || '').trim());
+        if (u.protocol === 'http:' || u.protocol === 'https:') {
+          return u.href;
+        }
+      } catch (err) {
+        void err;
+      }
+      return null;
+    }
+
+    function formatPlainWithUrls(text) {
+      const src = String(text ?? '');
+      const urlRe = /https?:\/\/[^\s<>"')\]}\u3000-\u303f\uff00-\uffef\u4e00-\u9fff]+/g;
+      let out = '';
+      let last = 0;
+      let m;
+      while ((m = urlRe.exec(src)) !== null) {
+        out += escapeHtml(src.slice(last, m.index));
+        let candidate = m[0];
+        let trailing = '';
+        const trailMatch = candidate.match(/[.,;:!?，。；：！？、]+$/);
+        if (trailMatch) {
+          trailing = trailMatch[0];
+          candidate = candidate.slice(0, -trailing.length);
+        }
+        const safe = safeHttpUrl(candidate);
+        if (safe) {
+          out += `<a href="${escapeHtml(safe)}" target="_blank" rel="noopener noreferrer">${escapeHtml(candidate)}</a>${escapeHtml(trailing)}`;
+        } else {
+          out += escapeHtml(m[0]);
+        }
+        last = m.index + m[0].length;
+      }
+      out += escapeHtml(src.slice(last));
+      return out;
+    }
+
+    function formatInlineMarkdown(line) {
+      const src = String(line ?? '');
+      const tokenRe = /`([^`\n]+)`|\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|\*\*([^*]+)\*\*|(https?:\/\/[^\s<>"')\]}\u3000-\u303f\uff00-\uffef\u4e00-\u9fff]+)/g;
+      let out = '';
+      let last = 0;
+      let m;
+      while ((m = tokenRe.exec(src)) !== null) {
+        out += escapeHtml(src.slice(last, m.index));
+        if (m[1] !== undefined) {
+          out += `<code>${escapeHtml(m[1])}</code>`;
+        } else if (m[2] !== undefined && m[3] !== undefined) {
+          const safe = safeHttpUrl(m[3]);
+          if (safe) {
+            out += `<a href="${escapeHtml(safe)}" target="_blank" rel="noopener noreferrer">${escapeHtml(m[2])}</a>`;
+          } else {
+            out += escapeHtml(m[0]);
+          }
+        } else if (m[4] !== undefined) {
+          out += `<strong>${formatPlainWithUrls(m[4])}</strong>`;
+        } else if (m[5] !== undefined) {
+          let candidate = m[5];
+          let trailing = '';
+          const trailMatch = candidate.match(/[.,;:!?，。；：！？、]+$/);
+          if (trailMatch) {
+            trailing = trailMatch[0];
+            candidate = candidate.slice(0, -trailing.length);
+          }
+          const safe = safeHttpUrl(candidate);
+          if (safe) {
+            out += `<a href="${escapeHtml(safe)}" target="_blank" rel="noopener noreferrer">${escapeHtml(candidate)}</a>${escapeHtml(trailing)}`;
+          } else {
+            out += escapeHtml(m[5]);
+          }
+        }
+        last = m.index + m[0].length;
+      }
+      out += escapeHtml(src.slice(last));
+      return out;
+    }
+
+    function renderSafeMarkdown(markdown) {
+      const lines = String(markdown ?? '').replace(/\r\n/g, '\n').split('\n');
+      const html = [];
+      let inCode = false;
+      let codeBuf = [];
+      let listType = null;
+      let listItems = [];
+
+      const flushList = () => {
+        if (!listType || !listItems.length) return;
+        const tag = listType === 'ol' ? 'ol' : 'ul';
+        html.push(`<${tag} class="md-${tag}">${listItems.join('')}</${tag}>`);
+        listType = null;
+        listItems = [];
+      };
+
+      for (const rawLine of lines) {
+        if (rawLine.trim().startsWith('```')) {
+          flushList();
+          if (!inCode) {
+            inCode = true;
+            codeBuf = [];
+          } else {
+            html.push(`<pre class="md-pre"><code>${escapeHtml(codeBuf.join('\n'))}</code></pre>`);
+            inCode = false;
+            codeBuf = [];
+          }
+          continue;
+        }
+        if (inCode) {
+          codeBuf.push(rawLine);
+          continue;
+        }
+
+        const trimmed = rawLine.trim();
+        if (!trimmed) {
+          flushList();
+          continue;
+        }
+
+        if (/^[-*_]{3,}$/.test(trimmed)) {
+          flushList();
+          html.push('<hr class="md-hr" />');
+          continue;
+        }
+
+        const hMatch = trimmed.match(/^(#{1,4})\s+(.+)$/);
+        if (hMatch) {
+          flushList();
+          html.push(`<div class="md-h">${formatInlineMarkdown(hMatch[2])}</div>`);
+          continue;
+        }
+
+        const ulMatch = rawLine.match(/^\s*[-*•]\s+(.+)$/);
+        if (ulMatch) {
+          if (listType && listType !== 'ul') flushList();
+          listType = 'ul';
+          listItems.push(`<li>${formatInlineMarkdown(ulMatch[1])}</li>`);
+          continue;
+        }
+
+        const olMatch = rawLine.match(/^\s*\d+[.)]\s+(.+)$/);
+        if (olMatch) {
+          if (listType && listType !== 'ol') flushList();
+          listType = 'ol';
+          listItems.push(`<li>${formatInlineMarkdown(olMatch[1])}</li>`);
+          continue;
+        }
+
+        const qMatch = rawLine.match(/^\s*>\s?(.*)$/);
+        if (qMatch) {
+          flushList();
+          html.push(`<blockquote class="md-quote">${formatInlineMarkdown(qMatch[1])}</blockquote>`);
+          continue;
+        }
+
+        flushList();
+        html.push(`<p class="md-p">${formatInlineMarkdown(trimmed)}</p>`);
+      }
+
+      if (inCode && codeBuf.length) {
+        html.push(`<pre class="md-pre"><code>${escapeHtml(codeBuf.join('\n'))}</code></pre>`);
+      }
+      flushList();
+      return html.join('');
+    }
+
+    function showToast(msg, kind = 'info', durationMs = 4200) {
+      const box = $('toastBox');
+      clearTimeout(toastTimer);
+      if (!msg) {
+        box.className = 'toast';
+        box.textContent = '';
+        return;
+      }
+      box.textContent = msg;
+      box.className = `toast show ${kind}`;
+      if (durationMs > 0) {
+        toastTimer = setTimeout(() => {
+          box.className = 'toast';
+        }, durationMs);
+      }
+    }
+
+    function fmtTime(ts) {
+      if (!ts) return '—';
+      const d = new Date(Number(ts));
+      if (Number.isNaN(d.getTime())) return '—';
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function fmtRange(sinceMs, untilMs) {
+      if (!sinceMs && !untilMs) return '';
+      if (sinceMs && untilMs) {
+        const s = new Date(Number(sinceMs));
+        const u = new Date(Number(untilMs));
+        const pad = (n) => String(n).padStart(2, '0');
+        const sameDay = s.toDateString() === u.toDateString();
+        if (sameDay) {
+          return `${pad(s.getMonth() + 1)}-${pad(s.getDate())} ${pad(s.getHours())}:${pad(s.getMinutes())} ~ ${pad(u.getHours())}:${pad(u.getMinutes())}`;
+        }
+        return `${fmtTime(sinceMs)} ~ ${fmtTime(untilMs)}`;
+      }
+      return fmtTime(untilMs || sinceMs);
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      for (const btn of document.querySelectorAll('.tab-btn')) {
+        const isAct = btn.dataset.tab === tab;
+        btn.classList.toggle('active', isAct);
+        btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
+      }
+      for (const panel of document.querySelectorAll('.panel')) {
+        panel.classList.toggle('active', panel.id === `panel-${tab}`);
+      }
+      if (tab === 'digests') void loadDigests();
+      if (tab === 'deals') void loadDeals();
+    }
+
+    function populateGroupSelects() {
+      const watched = appState?.watchedGroups || [];
+      for (const selId of ['digestGroupFilter', 'dealGroupFilter']) {
+        const sel = $(selId);
+        const prev = sel.value || 'all';
+        sel.innerHTML = '';
+        const allOpt = document.createElement('option');
+        allOpt.value = 'all';
+        allOpt.textContent = `全部监控群 (${watched.length})`;
+        sel.appendChild(allOpt);
+        for (const g of watched) {
+          const opt = document.createElement('option');
+          opt.value = g.groupId;
+          opt.textContent = `${g.displayName}${g.enabled ? '' : ' (已暂停)'}`;
+          sel.appendChild(opt);
+        }
+        if ([...sel.options].some((o) => o.value === prev)) {
+          sel.value = prev;
+        }
+      }
+    }
+
+    function isOneBotOnline(ob) {
+      if (!ob) return false;
+      return Boolean(ob.wsConnected || (ob.reverseWsListening && Number(ob.reverseWsClients) > 0));
+    }
+
+    function resolveLatestMessageTs() {
+      const statTs = Number(appState?.stats?.lastMessageTs || 0);
+      if (Number.isFinite(statTs) && statTs > 0) return statTs;
+      let maxTs = 0;
+      for (const g of (appState?.watchedGroups || [])) {
+        const ts = Number(g?.lastMessageTs || 0);
+        if (ts > maxTs) maxTs = ts;
+      }
+      return maxTs > 0 ? maxTs : null;
+    }
+
+    function formatOutageDuration(lastTs) {
+      if (!lastTs || !Number.isFinite(Number(lastTs)) || Number(lastTs) <= 0) {
+        return '尚无历史收信记录';
+      }
+      const diffMs = Math.max(0, Date.now() - Number(lastTs));
+      if (diffMs < 60_000) {
+        return `刚刚收信（${fmtTime(lastTs)}）`;
+      }
+      if (diffMs < 3_600_000) {
+        const mins = Math.max(1, Math.floor(diffMs / 60_000));
+        return `距上次收信 ${mins} 分钟（${fmtTime(lastTs)}）`;
+      }
+      const totalHours = Math.floor(diffMs / 3_600_000);
+      const remMins = Math.floor((diffMs % 3_600_000) / 60_000);
+      if (totalHours < 24 && remMins > 0) {
+        return `已断收 ${totalHours} 小时 ${remMins} 分（上次 ${fmtTime(lastTs)}）`;
+      }
+      return `已断收 ${totalHours} 小时（上次 ${fmtTime(lastTs)}）`;
+    }
+
+    function sanitizeNapcatWebuiUrl(rawUrl) {
+      try {
+        const u = new URL(String(rawUrl || 'http://127.0.0.1:6099/webui').trim());
+        if (u.protocol === 'http:' || u.protocol === 'https:') {
+          u.search = '';
+          u.hash = '';
+          return u.href;
+        }
+      } catch (err) {
+        void err;
+      }
+      return 'http://127.0.0.1:6099/webui';
+    }
+
+    function stopQrPolling() {
+      if (qrPollTimer) {
+        clearInterval(qrPollTimer);
+        qrPollTimer = null;
+      }
+      qrPollInFlight = false;
+    }
+
+    function stopPostActionFollow() {
+      if (postActionFollowTimer) {
+        clearInterval(postActionFollowTimer);
+        postActionFollowTimer = null;
+      }
+    }
+
+    function updateQrStepUI(qrPayload) {
+      const stepEl = $('diagQrStep');
+      const hintEl = $('diagQrHint');
+      const uin = appState?.napcat?.targetUin || '目标 QQ';
+      if (!stepEl || !hintEl) return;
+
+      const isLogin = Boolean(qrPayload?.isLogin || appState?.napcat?.isLogin);
+      const scanned = Boolean(
+        qrPayload?.qrLoginAccepted ||
+        appState?.napcat?.qrLoginAccepted ||
+        qrPayload?.loginPhase === 'qrcode_scanned' ||
+        qrPayload?.loginPhase === 'initializing'
+      );
+
+      if (isLogin) {
+        stepEl.className = 'qr-step scanned';
+        stepEl.textContent = '步骤 3/3 · QQ 已登录，正在秒连 OneBot…';
+        hintEl.textContent = '已检测到 QQ 登录成功，正在快速握手 :3001 并自动补录最新 200 条群聊消息…';
+      } else if (scanned) {
+        stepEl.className = 'qr-step scanned';
+        stepEl.textContent = '步骤 2/3 · 手机已扫码，请在手机端点击「确认登录」';
+        hintEl.textContent = `手机端确认后，面板将在 1 秒内自动恢复「OneBot 已连」并收起此卡片。`;
+      } else {
+        stepEl.className = 'qr-step';
+        stepEl.textContent = '步骤 1/3 · 等待手机 QQ 扫码授权';
+        const updatedTs = Number(qrPayload?.imageUpdatedAt || appState?.napcat?.qrcodeUpdatedAt || 0);
+        const timeSuffix = updatedTs > 0 ? `（二维码更新于 ${fmtTime(updatedTs)}）` : '';
+        hintEl.textContent = `请使用手机 QQ（登录 ${uin}）扫描左侧二维码完成授权${timeSuffix}。若提示过期可点「刷新二维码」。`;
+      }
+    }
+
+    function extractWebuiPortLabel(webuiUrl) {
+      try {
+        const u = new URL(sanitizeNapcatWebuiUrl(webuiUrl));
+        return u.port || (u.protocol === 'https:' ? '443' : '80');
+      } catch {
+        return '6099';
+      }
+    }
+
+    async function fetchAndRenderQr(forceRefresh = false) {
+      if (qrPollInFlight && !forceRefresh) return;
+      qrPollInFlight = true;
+      const imgEl = $('diagQrImg');
+      const phEl = $('diagQrPlaceholder');
+      const refreshBtn = $('btnRefreshQr');
+      if (forceRefresh && refreshBtn) {
+        refreshBtn.disabled = true;
+      }
+      if (forceRefresh) {
+        lastQrImageDataUrl = '';
+        if (imgEl) {
+          imgEl.src = '';
+          imgEl.hidden = true;
+        }
+        if (phEl) {
+          phEl.hidden = false;
+          phEl.textContent = '正在请求 NapCat 生成最新二维码…';
+        }
+      }
+
+      try {
+        const res = await api('/api/napcat/qrcode', { refresh: Boolean(forceRefresh) });
+        if (res?.onebot && appState) appState.onebot = res.onebot;
+        if (res?.status && appState) appState.napcat = res.status;
+
+        if (typeof res?.imageDataUrl === 'string' && res.imageDataUrl.startsWith('data:image/')) {
+          if (res.imageDataUrl !== lastQrImageDataUrl) {
+            lastQrImageDataUrl = res.imageDataUrl;
+            imgEl.src = res.imageDataUrl;
+          }
+          imgEl.hidden = false;
+          phEl.hidden = true;
+        } else if (!res?.qrLoginAccepted || !lastQrImageDataUrl) {
+          lastQrImageDataUrl = '';
+          imgEl.src = '';
+          imgEl.hidden = true;
+          phEl.hidden = false;
+          phEl.textContent = res?.isLogin
+            ? 'QQ 已登录，无需扫码'
+            : (res?.error || '暂未获取到有效二维码，请点击「刷新二维码」');
+        }
+
+        updateQrStepUI(res);
+        renderHeaderAndSchedulerStatus();
+
+        if (res?.isLogin || isOneBotOnline(res?.onebot)) {
+          stopQrPolling();
+          if (!isOneBotOnline(res?.onebot)) {
+            await api('/api/onebot/reconnect', {});
+            startShortFollowUpPoll(12, 1000);
+          }
+          await refreshStateQuietly();
+          return;
+        }
+
+        if (forceRefresh && res?.ok && res?.refreshed !== false) {
+          showToast('二维码已刷新，请使用手机 QQ 扫码', 'info', 2600);
+        } else if (forceRefresh && (!res?.ok || res?.refreshed === false)) {
+          showToast(res?.error || '刷新二维码失败，请检查 NapCat 状态', 'err', 4500);
+        }
+      } catch (err) {
+        lastQrImageDataUrl = '';
+        if (imgEl) {
+          imgEl.src = '';
+          imgEl.hidden = true;
+        }
+        if (phEl) {
+          phEl.hidden = false;
+          phEl.textContent = `读取二维码异常：${err?.message || err}`;
+        }
+      } finally {
+        qrPollInFlight = false;
+        if (forceRefresh && refreshBtn) {
+          refreshBtn.disabled = false;
+        }
+      }
+    }
+
+    function startQrPolling() {
+      stopQrPolling();
+      qrPollStartedAt = Date.now();
+      void fetchAndRenderQr(false);
+      qrPollTimer = setInterval(() => {
+        if (!qrDrawerOpen || isOneBotOnline(appState?.onebot)) {
+          stopQrPolling();
+          return;
+        }
+        if (document.hidden) return;
+        if (Date.now() - qrPollStartedAt > QR_POLL_MAX_MS) {
+          stopQrPolling();
+          const stepEl = $('diagQrStep');
+          const hintEl = $('diagQrHint');
+          if (stepEl) stepEl.textContent = '轮询已暂停（超时保护）';
+          if (hintEl) hintEl.textContent = '为避免后台空转，实时扫码轮询已暂停。点击下方「刷新二维码」即可恢复实时检测。';
+          return;
+        }
+        void fetchAndRenderQr(false);
+      }, QR_POLL_INTERVAL_MS);
+    }
+
+    function setQrDrawerOpen(open, forceRefresh = false) {
+      qrDrawerOpen = Boolean(open);
+      const drawer = $('diagQrDrawer');
+      if (drawer) drawer.hidden = !qrDrawerOpen;
+      if (qrDrawerOpen) {
+        if (forceRefresh) {
+          qrPollStartedAt = Date.now();
+          stopQrPolling();
+          void fetchAndRenderQr(true).then(() => {
+            if (qrDrawerOpen && !isOneBotOnline(appState?.onebot)) {
+              startQrPolling();
+            }
+          });
+        } else {
+          startQrPolling();
+        }
+      } else {
+        stopQrPolling();
+      }
+      renderDiagnosticBanner();
+    }
+
+    function startShortFollowUpPoll(ticks = 10, intervalMs = 1500) {
+      stopPostActionFollow();
+      let count = 0;
+      postActionFollowTimer = setInterval(async () => {
+        count += 1;
+        if (count > ticks || isOneBotOnline(appState?.onebot)) {
+          stopPostActionFollow();
+          return;
+        }
+        try {
+          const r = await api('/api/napcat/status', { force: true });
+          if (r?.ok && appState) {
+            if (r.napcat) appState.napcat = r.napcat;
+            if (r.onebot) appState.onebot = r.onebot;
+            if (r.stats) appState.stats = r.stats;
+            renderHeaderAndSchedulerStatus();
+          }
+          if (isOneBotOnline(appState?.onebot)) {
+            stopPostActionFollow();
+            await refreshStateQuietly();
+          }
+        } catch (err) {
+          void err;
+        }
+      }, intervalMs);
+    }
+
+    async function handleNapcatLaunch(forceRestart = false) {
+      if (diagActionBusy) return;
+      diagActionBusy = forceRestart ? 'restart' : 'launch';
+      renderDiagnosticBanner();
+      try {
+        const r = await api('/api/napcat/launch', { forceRestart: Boolean(forceRestart) });
+        if (r?.status && appState) appState.napcat = r.status;
+        if (r?.onebot && appState) appState.onebot = r.onebot;
+        const portLabel = extractWebuiPortLabel(appState?.napcat?.webuiUrl);
+        if (r?.ok) {
+          showToast(
+            r.message || (r.alreadyRunning
+              ? 'NapCat 已在运行中，正在同步状态…'
+              : `已触发 NapCat 无窗口静默启动，正在等待 :${portLabel} 就绪…`),
+            'ok',
+            5000
+          );
+          startShortFollowUpPoll(12, 1500);
+        } else {
+          if (appState?.napcat && r?.error && !appState.napcat.error) {
+            appState.napcat.error = r.error;
+          }
+          showToast(r?.error || (forceRestart ? '重启恢复 NapCat 失败' : '启动 NapCat 失败'), 'err', 6500);
+        }
+      } catch (err) {
+        showToast(`${forceRestart ? '重启恢复' : '启动'} NapCat 异常：${err?.message || err}`, 'err', 6000);
+      } finally {
+        diagActionBusy = '';
+        renderHeaderAndSchedulerStatus();
+      }
+    }
+
+    async function handleNapcatQuickLogin() {
+      if (diagActionBusy) return;
+      diagActionBusy = 'quick';
+      renderDiagnosticBanner();
+      const targetUin = appState?.napcat?.targetUin || '';
+      try {
+        const r = await api('/api/napcat/quick-login', targetUin ? { uin: targetUin } : {});
+        if (r?.status && appState) appState.napcat = r.status;
+        if (r?.onebot && appState) appState.onebot = r.onebot;
+        if (r?.ok) {
+          const dispUin = r.uin || targetUin || '目标账号';
+          showToast(r.message || `已发起 ${dispUin} 快捷登录请求，若手机 QQ 弹出确认请点允许…`, 'ok', 5500);
+          startShortFollowUpPoll(14, 1500);
+        } else {
+          const errStr = String(r?.error || '快捷登录未通过');
+          showToast(errStr, 'err', 5500);
+          if (/失效|过期|扫码|重新登录/.test(errStr)) {
+            setQrDrawerOpen(true, false);
+          }
+        }
+      } catch (err) {
+        showToast(`快捷登录请求异常：${err?.message || err}`, 'err');
+      } finally {
+        diagActionBusy = '';
+        renderHeaderAndSchedulerStatus();
+      }
+    }
+
+    async function handleOnebotImmediateReconnect() {
+      if (diagActionBusy) return;
+      diagActionBusy = 'reconnect';
+      renderDiagnosticBanner();
+      try {
+        const r = await api('/api/onebot/reconnect', {});
+        if (r?.onebot && appState) appState.onebot = r.onebot;
+        if (r?.napcat && appState) appState.napcat = r.napcat;
+        if (isOneBotOnline(r?.onebot)) {
+          showToast('OneBot 已重新连通！', 'ok');
+          await refreshStateQuietly();
+        } else {
+          showToast('已重置退避并发起 OneBot 重连探测…', 'info', 3000);
+          startShortFollowUpPoll(6, 1200);
+        }
+      } catch (err) {
+        showToast(`重连请求异常：${err?.message || err}`, 'err');
+      } finally {
+        diagActionBusy = '';
+        renderHeaderAndSchedulerStatus();
+      }
+    }
+
+    async function refreshDiagNow(showFeedback = true) {
+      if (diagActionBusy) return;
+      diagActionBusy = 'check';
+      renderDiagnosticBanner();
+      try {
+        const r = await api('/api/napcat/status', { force: true });
+        if (r?.ok && appState) {
+          if (r.napcat) appState.napcat = r.napcat;
+          if (r.onebot) appState.onebot = r.onebot;
+          if (r.stats) appState.stats = r.stats;
+          if (showFeedback) {
+            const portLabel = extractWebuiPortLabel(appState?.napcat?.webuiUrl);
+            showToast(isOneBotOnline(appState.onebot) ? '诊断完成：OneBot 在线正常' : `已刷新 NapCat (:${portLabel}) 与 OneBot 实时状态`, 'info', 2600);
+          }
+        } else if (showFeedback) {
+          showToast(r?.error || '诊断刷新失败', 'err');
+        }
+      } catch (err) {
+        if (showFeedback) showToast(`诊断异常：${err?.message || err}`, 'err');
+      } finally {
+        diagActionBusy = '';
+        renderHeaderAndSchedulerStatus();
+      }
+    }
+
+    function resolveDiagModel() {
+      const ob = appState?.onebot || {};
+      const nc = appState?.napcat || {};
+      const targetUin = String(nc.targetUin || '').trim();
+      const uinLabel = targetUin || '目标账号';
+      const webuiPort = extractWebuiPortLabel(nc.webuiUrl);
+      const st = String(nc.state || '').trim();
+
+      if (st === 'napcat_offline' || (nc.checkedAt && nc.webuiReachable === false)) {
+        return {
+          mode: 'napcat_offline',
+          severity: 'err',
+          badgeText: 'NapCat 未启',
+          title: `NapCatQQ 守护进程未运行（:${webuiPort} 离线）`,
+          desc: '本机 NapCat 尚未启动，OneBot 收信通道暂不可用。可点击下方按钮无窗口静默拉起隔离实例（若疑有僵尸进程残留请点「重启恢复 NapCat」）。',
+          primaryKind: 'launch',
+          primaryLabel: diagActionBusy === 'launch' ? '正在启动 NapCat…' : '一键静默启动 NapCat',
+        };
+      }
+
+      if (st === 'auth_error' || nc.loginPhase === 'auth_error') {
+        return {
+          mode: 'auth_error',
+          severity: 'err',
+          badgeText: 'WebUI 鉴权异常',
+          title: `NapCat 在线 (:${webuiPort}) · WebUI Token 鉴权未通过`,
+          desc: '本机 NapCat WebUI 正在运行，但面板接口鉴权失败或处于冷却期。请核对「连接与模型 → OneBot 与 NapCat 配置」中的 WebUI Token 或 webui.json 路径。',
+          primaryKind: 'settings',
+          primaryLabel: '检查连接设置',
+        };
+      }
+
+      if (st === 'onebot_pending' || (nc.webuiReachable && nc.isLogin)) {
+        return {
+          mode: 'onebot_pending',
+          severity: 'warn',
+          badgeText: '已登录·待连WS',
+          title: targetUin
+            ? `NapCat QQ (${targetUin}) 已在线 · OneBot 通道待握手`
+            : 'NapCat QQ 已在线 · OneBot 通道待握手',
+          desc: 'NapCat 侧 QQ 登录态正常，但 OneBot (:3001) 尚未完成连接。点击「立即重连 OneBot」可跳过退避秒级连通；若仍失败请核对下方连接抽屉中的端口或 Access Token。',
+          primaryKind: 'reconnect',
+          primaryLabel: diagActionBusy === 'reconnect' ? '正在重连…' : '立即重连 OneBot',
+        };
+      }
+
+      if (st === 'quick_login_ready' || (nc.webuiReachable && !nc.isLogin && nc.quickLoginAvailable)) {
+        return {
+          mode: 'quick_login_ready',
+          severity: 'warn',
+          badgeText: '待快捷登录',
+          title: `NapCat 在线 (:${webuiPort}) · QQ ${uinLabel} 可一键快捷登录`,
+          desc: `NapCat 后台正在运行，账号 ${uinLabel} 仍在有效快捷登录列表中。点击下方主按钮即可请求免扫码恢复登录（若手机 QQ 弹出确认框请点允许）。`,
+          primaryKind: 'quick',
+          primaryLabel: diagActionBusy === 'quick' ? '正在请求快捷登录…' : (targetUin ? `一键快捷登录 (${targetUin})` : '一键快捷登录'),
+        };
+      }
+
+      if (st === 'qr_scanned' || nc.qrLoginAccepted) {
+        return {
+          mode: 'qr_scanned',
+          severity: 'warn',
+          badgeText: '手机待确认',
+          title: '手机已扫码 · 请在手机 QQ 点击「确认登录」',
+          desc: `已捕获 ${uinLabel} 扫码信号，手机端点击确认后将在 1 秒内自动重连 OneBot 并补录最近 200 条群聊消息。`,
+          primaryKind: 'qr',
+          primaryLabel: qrDrawerOpen ? '收起内联扫码' : '查看扫码进度',
+        };
+      }
+
+      if (st === 'ticket_expired' || st === 'need_login' || nc.webuiReachable) {
+        const expired = st === 'ticket_expired' || /失效|过期/.test(String(nc.loginError || ''));
+        return {
+          mode: expired ? 'ticket_expired' : 'need_login',
+          severity: 'err',
+          badgeText: expired ? '票据失效·待扫码' : 'QQ 待扫码',
+          title: expired
+            ? `NapCat 在线 (:${webuiPort}) · QQ ${uinLabel} 票据已失效（需扫码授权）`
+            : `NapCat 在线 (:${webuiPort}) · QQ ${uinLabel} 待扫码登录`,
+          desc: expired
+            ? `因跨网络切换或腾讯安全策略，本地快捷票据已被服务端吊销，无法免扫恢复。请展开下方内联二维码，用手机 QQ (${uinLabel}) 扫一次即可在 1 秒内恢复收信并补录最近 200 条群消息。`
+            : `NapCat 后台已就绪 (:${webuiPort})，需完成 QQ (${uinLabel}) 登录授权后才会开启 OneBot 收信端口。`,
+          primaryKind: 'qr',
+          primaryLabel: qrDrawerOpen ? '收起内联扫码' : '展开内联扫码登录',
+        };
+      }
+
+      return {
+        mode: 'unknown',
+        severity: 'err',
+        badgeText: ob.reverseWsListening ? `反向WS待连(:${ob.reverseWsPort})` : 'OneBot 未连',
+        title: 'OneBot 收信通道未连接',
+        desc: `当前无法接收群聊新消息，请点击「立即检测」探测本机 NapCat (:${webuiPort}) 与 OneBot 状态。`,
+        primaryKind: 'check',
+        primaryLabel: diagActionBusy === 'check' ? '检测中…' : '立即检测状态',
+      };
+    }
+
+    function renderDiagnosticBanner() {
+      const banner = $('napcatDiagBanner');
+      if (!banner || !appState) return;
+      const ob = appState.onebot || {};
+      const nc = appState.napcat || {};
+      const obConnected = isOneBotOnline(ob);
+
+      if (obConnected) {
+        banner.hidden = true;
+        if (qrDrawerOpen) {
+          qrDrawerOpen = false;
+          const drawer = $('diagQrDrawer');
+          if (drawer) drawer.hidden = true;
+        }
+        stopQrPolling();
+        stopPostActionFollow();
+        return;
+      }
+
+      const model = resolveDiagModel();
+      banner.hidden = false;
+      banner.className = `diag-card sev-${model.severity}`;
+
+      $('diagTitle').innerHTML = `${svgIcon('warn')}<span>${escapeHtml(model.title)}</span>`;
+      $('diagDesc').textContent = model.desc;
+
+      const metaEl = $('diagMeta');
+      metaEl.innerHTML = '';
+
+      const outageChip = document.createElement('span');
+      outageChip.className = 'diag-chip warn';
+      outageChip.innerHTML = `${svgIcon('clock')}<span>${escapeHtml(formatOutageDuration(resolveLatestMessageTs()))}</span>`;
+      metaEl.appendChild(outageChip);
+
+      const rawLoginErr = String(nc.loginError || '').trim();
+      const rawNcErr = String(nc.error || '').trim();
+      const rawObErr = model.mode === 'onebot_pending' ? String(ob.lastError || '').trim() : '';
+      const errToDisplay = rawLoginErr || rawNcErr || rawObErr;
+      if (errToDisplay) {
+        const errChip = document.createElement('span');
+        errChip.className = 'diag-chip err';
+        const prefix = rawLoginErr ? 'NapCat 报错: ' : '详情: ';
+        errChip.textContent = `${prefix}${errToDisplay}`;
+        metaEl.appendChild(errChip);
+      }
+
+      const g = nc.guardian;
+      if (g && typeof g === 'object' && g.state && g.state !== 'idle') {
+        const gChip = document.createElement('span');
+        gChip.className = 'diag-chip';
+        let gLabel = '';
+        if (g.state === 'retrying' || (g.state === 'watching' && Number(g.attempts) > 0)) {
+          gLabel = `自动快捷守护: 已试 ${Number(g.attempts || 0)}/${Number(g.maxAttempts || 3)} 次`;
+        } else if (g.state === 'halted_ticket_expired') {
+          gLabel = '守护已熔断: 票据失效停试（防空转刷码）';
+        } else if (g.state === 'halted_max_retries') {
+          gLabel = `守护已停: 达重试上限 (${Number(g.attempts || 0)}/${Number(g.maxAttempts || 3)})`;
+        } else if (g.state === 'paused_scanning') {
+          gLabel = '守护避让: 扫码进行中';
+        }
+        if (gLabel) {
+          gChip.innerHTML = `${svgIcon('shield')}<span>${escapeHtml(gLabel)}</span>`;
+          metaEl.appendChild(gChip);
+        }
+      }
+
+      const actionsEl = $('diagActions');
+      actionsEl.innerHTML = '';
+
+      const btnPrimary = document.createElement('button');
+      btnPrimary.type = 'button';
+      btnPrimary.className = 'sm primary';
+      btnPrimary.disabled = Boolean(diagActionBusy && model.primaryKind !== 'qr');
+      const pIcon = model.primaryKind === 'qr'
+        ? 'qr'
+        : (model.primaryKind === 'launch' ? 'play' : (model.primaryKind === 'quick' ? 'zap' : 'sync'));
+      btnPrimary.innerHTML = `${svgIcon(pIcon)}<span>${escapeHtml(model.primaryLabel)}</span>`;
+      btnPrimary.onclick = () => {
+        if (model.primaryKind === 'launch') void handleNapcatLaunch(false);
+        else if (model.primaryKind === 'quick') void handleNapcatQuickLogin();
+        else if (model.primaryKind === 'qr') setQrDrawerOpen(!qrDrawerOpen, false);
+        else if (model.primaryKind === 'reconnect') void handleOnebotImmediateReconnect();
+        else if (model.primaryKind === 'settings') {
+          switchTab('settings');
+          setOnebotDrawerOpen(true);
+          $('cfgNcWebuiToken')?.focus();
+        } else {
+          void refreshDiagNow(true);
+        }
+      };
+      actionsEl.appendChild(btnPrimary);
+
+      if (model.mode === 'napcat_offline' || model.mode === 'unknown' || /僵尸|拦截|超时|未响应/.test(errToDisplay)) {
+        const btnForceRestart = document.createElement('button');
+        btnForceRestart.type = 'button';
+        btnForceRestart.className = 'sm';
+        btnForceRestart.disabled = Boolean(diagActionBusy);
+        btnForceRestart.title = '安全清理 NapCat 隔离目录僵尸进程后重新启动';
+        btnForceRestart.innerHTML = `${svgIcon('sync')}<span>${diagActionBusy === 'restart' ? '重启恢复中…' : '重启恢复 NapCat'}</span>`;
+        btnForceRestart.onclick = () => void handleNapcatLaunch(true);
+        actionsEl.appendChild(btnForceRestart);
+      }
+
+      if (model.primaryKind === 'quick') {
+        const btnQrAlt = document.createElement('button');
+        btnQrAlt.type = 'button';
+        btnQrAlt.className = 'sm' + (qrDrawerOpen ? ' active' : '');
+        btnQrAlt.innerHTML = `${svgIcon('qr')}<span>${qrDrawerOpen ? '收起扫码' : '改用扫码登录'}</span>`;
+        btnQrAlt.onclick = () => setQrDrawerOpen(!qrDrawerOpen, false);
+        actionsEl.appendChild(btnQrAlt);
+      }
+
+      if (model.primaryKind !== 'reconnect') {
+        const btnRec = document.createElement('button');
+        btnRec.type = 'button';
+        btnRec.className = 'sm';
+        btnRec.disabled = Boolean(diagActionBusy);
+        btnRec.innerHTML = `${svgIcon('sync')}<span>${diagActionBusy === 'reconnect' ? '重连中…' : '立即重连'}</span>`;
+        btnRec.onclick = () => void handleOnebotImmediateReconnect();
+        actionsEl.appendChild(btnRec);
+      }
+
+      if (model.primaryKind !== 'check') {
+        const btnCheck = document.createElement('button');
+        btnCheck.type = 'button';
+        btnCheck.className = 'sm';
+        btnCheck.disabled = Boolean(diagActionBusy);
+        btnCheck.innerHTML = `${svgIcon('sparkle')}<span>${diagActionBusy === 'check' ? '检测中…' : '立即检测'}</span>`;
+        btnCheck.onclick = () => void refreshDiagNow(true);
+        actionsEl.appendChild(btnCheck);
+      }
+
+      const webuiLink = document.createElement('a');
+      webuiLink.className = 'btn-link';
+      webuiLink.href = sanitizeNapcatWebuiUrl(nc.webuiUrl);
+      webuiLink.target = '_blank';
+      webuiLink.rel = 'noopener noreferrer';
+      webuiLink.title = '在外部浏览器打开本机 NapCat WebUI 管理后台';
+      webuiLink.innerHTML = `${svgIcon('ext')}<span>打开 NapCat WebUI</span>`;
+      actionsEl.appendChild(webuiLink);
+
+      const drawer = $('diagQrDrawer');
+      if (drawer) {
+        drawer.hidden = !qrDrawerOpen;
+      }
+    }
+
+    function renderHeaderAndSchedulerStatus() {
+      if (!appState) return;
+      const ob = appState.onebot || {};
+      const stats = appState.stats || {};
+      const sched = appState.scheduler || {};
+
+      const obConnected = isOneBotOnline(ob);
+      const obListeningOnly = !obConnected && Boolean(ob.reverseWsListening);
+      const diagModel = obConnected ? null : resolveDiagModel();
+
+      const badge = $('obBadge');
+      const dot = $('obDot');
+      dot.className = 'dot ' + (
+        obConnected
+          ? 'ok'
+          : (diagModel?.severity === 'err' ? 'err' : (diagModel?.severity === 'warn' || obListeningOnly ? '' : 'off'))
+      );
+      if (badge) {
+        badge.classList.toggle('alert-err', !obConnected && diagModel?.severity === 'err');
+        badge.classList.toggle('alert-warn', !obConnected && diagModel?.severity === 'warn');
+      }
+
+      const loginLabel = typeof ob.loginUser === 'string'
+        ? ob.loginUser.trim()
+        : (ob.loginUser?.nickname || ob.loginUser?.userId || '');
+      $('obText').textContent = obConnected
+        ? (loginLabel ? `在线 · ${loginLabel}` : 'OneBot 已连')
+        : (diagModel?.badgeText || (obListeningOnly ? `反向WS待连(:${ob.reverseWsPort})` : 'OneBot 未连'));
+      if (badge) {
+        badge.title = obConnected
+          ? 'OneBot 已连接（点击查看连接详情）'
+          : `${diagModel?.title || ob.lastError || 'OneBot 未连接'}（点击定位自愈面板并立即检测）`;
+      }
+
+      if (!obConnected) {
+        wasOnebotDisconnected = true;
+      } else if (wasOnebotDisconnected) {
+        wasOnebotDisconnected = false;
+        showToast(`OneBot 已恢复连接${loginLabel ? `（${loginLabel}）` : ''}，后台正在自动同步群消息！`, 'ok', 4500);
+        if (activeTab === 'digests') void loadDigests();
+        if (activeTab === 'deals') void loadDeals();
+      }
+
+      renderDiagnosticBanner();
+
+      $('statBadge').textContent = `${stats.totalMessages ?? 0} 条 · 羊毛 ${stats.totalDeals ?? 0}`;
+
+      const detailParts = [];
+      if (ob.wsConnected) detailParts.push('正向WS在线');
+      if (ob.reverseWsListening) detailParts.push(`反向WS监听(${ob.reverseWsClients || 0}客户端)`);
+      if (loginLabel) detailParts.push(`账号:${loginLabel}`);
+      if (ob.receivedCount) detailParts.push(`已收:${ob.receivedCount}`);
+      if (!detailParts.length) detailParts.push(ob.lastError ? `异常: ${ob.lastError}` : '尚未建立连接');
+      $('obDetailStatus').textContent = detailParts.join(' · ');
+
+      if (!onebotDrawerToggledByUser) {
+        setOnebotDrawerOpen(!obConnected && Boolean(ob.lastError));
+      }
+
+      const schedParts = [];
+      if (sched.running) {
+        schedParts.push('正在调用模型生成日报…');
+      } else if (appState.settings?.schedule?.enabled) {
+        schedParts.push(
+          appState.settings.schedule.mode === 'daily'
+            ? `每日 ${appState.settings.schedule.dailyTime} 自动汇总`
+            : `每 ${appState.settings.schedule.intervalMinutes} 分钟自动汇总`
+        );
+        if (sched.nextRunAt) schedParts.push(`下次: ${fmtTime(sched.nextRunAt)}`);
+      } else {
+        schedParts.push('自动汇总已关闭');
+      }
+      if (sched.lastRunAt) schedParts.push(`上次: ${fmtTime(sched.lastRunAt)}`);
+      if (sched.lastError) schedParts.push(`异常: ${sched.lastError}`);
+      $('digestStatusBar').textContent = schedParts.join(' · ');
+    }
+
+    function buildMergedDigestList(serverItems, groupId) {
+      const byId = new Map();
+      for (const it of serverItems) {
+        const key = digestStarKey(it);
+        byId.set(key, it);
+        if (starStore.digests[key]) {
+          starStore.digests[key] = { ...it, starredAt: starStore.digests[key].starredAt || Date.now() };
+        }
+      }
+      for (const [key, cached] of Object.entries(starStore.digests)) {
+        if (!byId.has(key) && cached && typeof cached === 'object') {
+          if (groupId === 'all' || String(cached.groupId) === String(groupId)) {
+            byId.set(key, cached);
+          }
+        }
+      }
+      let list = [...byId.values()];
+      if (filterStarredDigestsOnly) {
+        list = list.filter((it) => Boolean(starStore.digests[digestStarKey(it)]));
+      }
+      list.sort((a, b) => {
+        const sa = Boolean(starStore.digests[digestStarKey(a)]);
+        const sb = Boolean(starStore.digests[digestStarKey(b)]);
+        if (sa !== sb) return sa ? -1 : 1;
+        return Number(b.createdTs || 0) - Number(a.createdTs || 0);
+      });
+      return list;
+    }
+
+    function renderDigestsView() {
+      const groupId = $('digestGroupFilter').value || 'all';
+      const container = $('digestList');
+      const items = buildMergedDigestList(currentDigestsCache, groupId);
+
+      if (!items.length) {
+        container.innerHTML = filterStarredDigestsOnly
+          ? '<div class="empty">暂无星标收藏的日报。<br/>点击任意日报卡片底部的「星标」即可置顶收藏。</div>'
+          : '<div class="empty">暂无历史日报。<br/>请先在「指定群聊」添加并补录消息，再点击上方「立即汇总」。</div>';
+        return;
+      }
+
+      if (!initialExpandedApplied && items.length > 0) {
+        expandedDigestIds.add(items[0].id);
+        initialExpandedApplied = true;
+      }
+
+      container.innerHTML = '';
+      for (const item of items) {
+        const sKey = digestStarKey(item);
+        const isStarred = Boolean(starStore.digests[sKey]);
+        const isOpen = expandedDigestIds.has(item.id);
+        const card = document.createElement('div');
+        card.className = 'card' + (isStarred ? ' starred-card' : '');
+
+        const head = document.createElement('div');
+        head.className = 'card-head';
+        head.style.cursor = 'pointer';
+
+        const titleWrap = document.createElement('div');
+        titleWrap.style.minWidth = '0';
+        titleWrap.style.flex = '1 1 180px';
+
+        const titleEl = document.createElement('div');
+        titleEl.className = 'card-title';
+        titleEl.textContent = item.title || `${item.groupName || item.groupId} 群聊日报`;
+
+        const rangeEl = document.createElement('div');
+        rangeEl.className = 'sub-note';
+        rangeEl.textContent = `${item.groupName || ('群 ' + item.groupId)} · ${fmtRange(item.sinceMs, item.untilMs) || fmtTime(item.createdTs)}`;
+
+        titleWrap.append(titleEl, rangeEl);
+
+        const toggleBtn = document.createElement('button');
+        toggleBtn.type = 'button';
+        toggleBtn.className = 'sm';
+        toggleBtn.innerHTML = isOpen
+          ? `<span>收起</span>${svgIcon('chevUp')}`
+          : `<span>展开</span>${svgIcon('chevDown')}`;
+
+        head.append(titleWrap, toggleBtn);
+
+        const meta = document.createElement('div');
+        meta.className = 'meta-row';
+        meta.innerHTML = `
+          ${isStarred ? `<span class="pill-stat pill-pin">${svgIcon('star', true)}<span>已置顶</span></span>` : ''}
+          <span class="pill-stat">${svgIcon('msg')}<span>${Number(item.messageCount || 0)} 条</span></span>
+          <span class="pill-stat pill-deal">${svgIcon('deal')}<span>羊毛 ${Number(item.dealCount || 0)}</span></span>
+          ${item.participantCount ? `<span class="pill-stat">${svgIcon('users')}<span>${Number(item.participantCount)} 人</span></span>` : ''}
+          ${item.model ? `<span class="pill-stat">${svgIcon('cpu')}<span>${escapeHtml(item.model)}</span></span>` : ''}
+          ${item.status && item.status !== 'ok' ? `<span class="pill-stat" style="color:var(--err);">${svgIcon('warn')}<span>${escapeHtml(item.status)}</span></span>` : ''}
+        `;
+
+        const body = document.createElement('div');
+        body.className = 'digest-body' + (isOpen ? ' open' : '');
+        if (item.status !== 'ok' && item.error && !item.markdown) {
+          body.innerHTML = `<p class="md-p" style="color:var(--err);">汇总失败：${escapeHtml(item.error)}</p>`;
+        } else {
+          body.innerHTML = renderSafeMarkdown(item.markdown || '');
+          if (item.error) {
+            body.innerHTML += `<p class="sub-note" style="color:var(--err);margin-top:6px;">附注：${escapeHtml(item.error)}</p>`;
+          }
+        }
+
+        const toggleOpen = () => {
+          if (expandedDigestIds.has(item.id)) {
+            expandedDigestIds.delete(item.id);
+            body.classList.remove('open');
+            toggleBtn.innerHTML = `<span>展开</span>${svgIcon('chevDown')}`;
+          } else {
+            expandedDigestIds.add(item.id);
+            body.classList.add('open');
+            toggleBtn.innerHTML = `<span>收起</span>${svgIcon('chevUp')}`;
+          }
+        };
+        head.onclick = toggleOpen;
+
+        const actions = document.createElement('div');
+        actions.className = 'digest-actions';
+
+        const timeCreated = document.createElement('span');
+        timeCreated.className = 'sub-note';
+        timeCreated.textContent = `生成于 ${fmtTime(item.createdTs)}`;
+
+        const btnGroup = document.createElement('div');
+        btnGroup.className = 'action-cluster';
+
+        const starBtn = document.createElement('button');
+        starBtn.type = 'button';
+        starBtn.className = 'sm star-btn' + (isStarred ? ' starred' : '');
+        starBtn.title = isStarred ? '取消星标置顶' : '星标收藏并置顶';
+        starBtn.innerHTML = `${svgIcon('star', isStarred)}<span>${isStarred ? '已星标' : '星标'}</span>`;
+        starBtn.onclick = (e) => {
+          e.stopPropagation();
+          if (starStore.digests[sKey]) {
+            delete starStore.digests[sKey];
+          } else {
+            starStore.digests[sKey] = { ...item, starredAt: Date.now() };
+          }
+          persistStarStore();
+          renderDigestsView();
+        };
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'sm';
+        copyBtn.innerHTML = `${svgIcon('copy')}<span>复制</span>`;
+        copyBtn.onclick = async (e) => {
+          e.stopPropagation();
+          const ok = await copyTextReliable(item.markdown || '');
+          if (ok) {
+            copyBtn.innerHTML = `${svgIcon('check')}<span>已复制</span>`;
+            setTimeout(() => {
+              copyBtn.innerHTML = `${svgIcon('copy')}<span>复制</span>`;
+            }, 1500);
+          } else {
+            showToast('复制失败，请手动选中文本复制', 'err');
+          }
+        };
+
+        const mdBtn = document.createElement('button');
+        mdBtn.type = 'button';
+        mdBtn.className = 'sm';
+        mdBtn.title = '离线导出单篇 Markdown (.md)';
+        mdBtn.innerHTML = `${svgIcon('download')}<span>.md</span>`;
+        mdBtn.onclick = (e) => {
+          e.stopPropagation();
+          const d = new Date(Number(item.createdTs || Date.now()));
+          const dateTag = Number.isNaN(d.getTime())
+            ? 'export'
+            : `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+          downloadMarkdown(
+            `qq-digest-${item.groupName || item.groupId}-${dateTag}.md`,
+            formatDigestExportMarkdown(item)
+          );
+        };
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'sm danger';
+        delBtn.innerHTML = `${svgIcon('trash')}<span>删除</span>`;
+        delBtn.onclick = async (e) => {
+          e.stopPropagation();
+          delBtn.disabled = true;
+          const r = await api('/api/digests/delete', { id: item.id });
+          if (r.ok) {
+            expandedDigestIds.delete(item.id);
+            if (starStore.digests[sKey]) {
+              delete starStore.digests[sKey];
+              persistStarStore();
+            }
+            if (r.stats && appState) appState.stats = r.stats;
+            renderHeaderAndSchedulerStatus();
+            await loadDigests();
+          } else {
+            delBtn.disabled = false;
+            showToast(r.error || '删除失败', 'err');
+          }
+        };
+
+        btnGroup.append(starBtn, copyBtn, mdBtn, delBtn);
+        actions.append(timeCreated, btnGroup);
+
+        card.append(head, meta, body, actions);
+        container.appendChild(card);
+      }
+    }
+
+    async function loadDigests() {
+      const groupId = $('digestGroupFilter').value || 'all';
+      const container = $('digestList');
+      try {
+        const res = await api('/api/digests/list', { groupId, limit: 30, offset: 0 });
+        if (!res.ok) {
+          container.innerHTML = `<div class="empty">${escapeHtml(res.error || '加载日报失败')}</div>`;
+          return;
+        }
+        currentDigestsCache = res.items || [];
+        renderDigestsView();
+      } catch (err) {
+        container.innerHTML = `<div class="empty">读取失败：${escapeHtml(err.message || err)}</div>`;
+      }
+    }
+
+    function classifyTagClass(tag) {
+      const s = String(tag || '');
+      if (s.includes('链接')) return 'tag-chip link';
+      if (/开源|github|发布|工具|内测/i.test(s)) return 'tag-chip tech';
+      return 'tag-chip';
+    }
+
+    function buildMergedDealList(serverItems, groupId, query) {
+      const byKey = new Map();
+      for (const it of serverItems) {
+        const key = dealStarKey(it);
+        byKey.set(key, it);
+        if (starStore.deals[key]) {
+          starStore.deals[key] = { ...it, starredAt: starStore.deals[key].starredAt || Date.now() };
+        }
+      }
+      const qLower = String(query || '').toLowerCase();
+      for (const [key, cached] of Object.entries(starStore.deals)) {
+        if (!byKey.has(key) && cached && typeof cached === 'object') {
+          const matchGroup = groupId === 'all' || String(cached.groupId) === String(groupId);
+          const matchQuery = !qLower ||
+            String(cached.cleanText || '').toLowerCase().includes(qLower) ||
+            String(cached.senderName || '').toLowerCase().includes(qLower) ||
+            String(cached.groupName || '').toLowerCase().includes(qLower);
+          if (matchGroup && matchQuery) {
+            byKey.set(key, cached);
+          }
+        }
+      }
+      let list = [...byKey.values()];
+      if (filterStarredDealsOnly) {
+        list = list.filter((it) => Boolean(starStore.deals[dealStarKey(it)]));
+      }
+      list.sort((a, b) => {
+        const sa = Boolean(starStore.deals[dealStarKey(a)]);
+        const sb = Boolean(starStore.deals[dealStarKey(b)]);
+        if (sa !== sb) return sa ? -1 : 1;
+        return Number(b.timestampMs || 0) - Number(a.timestampMs || 0);
+      });
+      return list;
+    }
+
+    function renderDealsView(totalFromServer = 0) {
+      const groupId = $('dealGroupFilter').value || 'all';
+      const query = $('dealSearchInput').value.trim();
+      const container = $('dealList');
+      const items = buildMergedDealList(currentDealsCache, groupId, query);
+
+      $('dealCountHint').textContent = filterStarredDealsOnly
+        ? `已筛选 ${items.length} 条星标线报`
+        : `共命中 ${Number(totalFromServer || items.length)} 条高价值/羊毛消息`;
+
+      if (!items.length) {
+        container.innerHTML = filterStarredDealsOnly
+          ? '<div class="empty">暂无星标收藏的线报。<br/>点击任意羊毛线报右下角的「星标」即可置顶钉住重要优惠。</div>'
+          : '<div class="empty">当前筛选条件下暂无命中的羊毛或干货消息。<br/>群友发送含关键词或高价值链接的消息时会自动出现在这里。</div>';
+        return;
+      }
+
+      container.innerHTML = '';
+      for (const item of items) {
+        const sKey = dealStarKey(item);
+        const isStarred = Boolean(starStore.deals[sKey]);
+        const card = document.createElement('div');
+        card.className = 'card deal-card' + (isStarred ? ' starred-card' : '');
+
+        const head = document.createElement('div');
+        head.className = 'deal-head';
+
+        const grpSpan = document.createElement('span');
+        grpSpan.className = 'deal-group';
+        grpSpan.textContent = `${item.groupName || ('群 ' + item.groupId)} · ${item.senderName || item.senderId || '群友'}`;
+
+        const timeSpan = document.createElement('span');
+        timeSpan.className = 'deal-time';
+        timeSpan.textContent = fmtTime(item.timestampMs);
+
+        head.append(grpSpan, timeSpan);
+        card.appendChild(head);
+
+        const hasTags = Array.isArray(item.dealTags) && item.dealTags.length > 0;
+        if (hasTags || isStarred) {
+          const tagRow = document.createElement('div');
+          tagRow.className = 'tag-row';
+          if (isStarred) {
+            const pinChip = document.createElement('span');
+            pinChip.className = 'pill-stat pill-pin';
+            pinChip.innerHTML = `${svgIcon('star', true)}<span>星标置顶</span>`;
+            tagRow.appendChild(pinChip);
+          }
+          if (hasTags) {
+            for (const t of item.dealTags) {
+              const chip = document.createElement('span');
+              chip.className = classifyTagClass(t);
+              chip.textContent = `# ${t}`;
+              tagRow.appendChild(chip);
+            }
+          }
+          card.appendChild(tagRow);
+        }
+
+        const textDiv = document.createElement('div');
+        textDiv.className = 'deal-text';
+        textDiv.innerHTML = formatPlainWithUrls(item.cleanText || '');
+        card.appendChild(textDiv);
+
+        const extraUrls = (Array.isArray(item.urls) ? item.urls : [])
+          .map((u) => safeHttpUrl(u))
+          .filter((u) => u && !String(item.cleanText || '').includes(u));
+        if (extraUrls.length > 0) {
+          const linksDiv = document.createElement('div');
+          linksDiv.className = 'deal-links';
+          for (const u of extraUrls) {
+            const a = document.createElement('a');
+            a.href = u;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.className = 'pill-stat';
+            let host = '打开链接';
+            try {
+              host = new URL(u).hostname;
+            } catch (err) {
+              void err;
+            }
+            a.innerHTML = `${svgIcon('link')}<span>${escapeHtml(host)}</span>`;
+            linksDiv.appendChild(a);
+          }
+          card.appendChild(linksDiv);
+        }
+
+        const foot = document.createElement('div');
+        foot.className = 'deal-foot';
+
+        const starBtn = document.createElement('button');
+        starBtn.type = 'button';
+        starBtn.className = 'sm star-btn' + (isStarred ? ' starred' : '');
+        starBtn.innerHTML = `${svgIcon('star', isStarred)}<span>${isStarred ? '已星标' : '星标'}</span>`;
+        starBtn.onclick = () => {
+          if (starStore.deals[sKey]) {
+            delete starStore.deals[sKey];
+          } else {
+            starStore.deals[sKey] = { ...item, starredAt: Date.now() };
+          }
+          persistStarStore();
+          renderDealsView(totalFromServer);
+        };
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'sm';
+        copyBtn.innerHTML = `${svgIcon('copy')}<span>复制线报</span>`;
+        copyBtn.onclick = async () => {
+          const ok = await copyTextReliable(formatDealPlainCopy(item));
+          if (ok) {
+            copyBtn.innerHTML = `${svgIcon('check')}<span>已复制</span>`;
+            setTimeout(() => {
+              copyBtn.innerHTML = `${svgIcon('copy')}<span>复制线报</span>`;
+            }, 1500);
+          } else {
+            showToast('复制失败，请手动选中复制', 'err');
+          }
+        };
+
+        foot.append(starBtn, copyBtn);
+        card.appendChild(foot);
+        container.appendChild(card);
+      }
+    }
+
+    async function loadDeals() {
+      const groupId = $('dealGroupFilter').value || 'all';
+      const query = $('dealSearchInput').value.trim();
+      const container = $('dealList');
+      try {
+        const res = await api('/api/deals/list', { groupId, query, limit: 80, offset: 0 });
+        if (!res.ok) {
+          container.innerHTML = `<div class="empty">${escapeHtml(res.error || '加载实时羊毛失败')}</div>`;
+          return;
+        }
+        currentDealsCache = res.items || [];
+        renderDealsView(Number(res.total ?? currentDealsCache.length));
+      } catch (err) {
+        container.innerHTML = `<div class="empty">加载失败：${escapeHtml(err.message || err)}</div>`;
+      }
+    }
+
+    function renderWatchedGroups() {
+      const container = $('watchedGroupList');
+      const watched = appState?.watchedGroups || [];
+      if (!watched.length) {
+        container.innerHTML = '<div class="empty">尚未配置任何监控群聊。<br/>可点击上方「从 OneBot 同步群列表」一键勾选，或手动填入群号添加。</div>';
+        return;
+      }
+
+      container.innerHTML = '';
+      for (const g of watched) {
+        const card = document.createElement('div');
+        card.className = 'card';
+
+        const top = document.createElement('div');
+        top.className = 'group-card-top';
+
+        const left = document.createElement('div');
+        left.style.minWidth = '0';
+        left.style.flex = '1';
+
+        const title = document.createElement('div');
+        title.className = 'group-title';
+        title.textContent = g.displayName;
+
+        const sub = document.createElement('div');
+        sub.className = 'group-id';
+        const parts = [`群号: ${g.groupId}`];
+        if (g.remark && g.name && g.remark !== g.name) parts.push(`原群名: ${g.name}`);
+        if (g.memberCount > 0) parts.push(`${g.memberCount} 人`);
+        sub.textContent = parts.join(' · ');
+        left.append(title, sub);
+
+        const sw = document.createElement('label');
+        sw.className = 'switch';
+        sw.title = g.enabled ? '监听中（点击暂停）' : '已暂停（点击开启）';
+        const chk = document.createElement('input');
+        chk.type = 'checkbox';
+        chk.checked = Boolean(g.enabled);
+        chk.onchange = () => void toggleGroupEnabled(g.groupId, chk.checked);
+        const track = document.createElement('span');
+        track.className = 'track';
+        track.innerHTML = '<span class="thumb"></span>';
+        sw.append(chk, track);
+
+        top.append(left, sw);
+
+        const meta = document.createElement('div');
+        meta.className = 'meta-row';
+        meta.innerHTML = `
+          <span class="pill-stat">累计消息 ${Number(g.messageCount || 0)}</span>
+          <span class="pill-stat pill-deal">羊毛 ${Number(g.dealCount || 0)}</span>
+          <span class="pill-stat">最近活跃 ${fmtTime(g.lastMessageTs)}</span>
+        `;
+
+        const btnRow = document.createElement('div');
+        btnRow.className = 'btn-row';
+
+        const btnBackfill = document.createElement('button');
+        btnBackfill.type = 'button';
+        btnBackfill.className = 'sm';
+        btnBackfill.innerHTML = `${svgIcon('inbox')}<span>补录最近 80 条</span>`;
+        btnBackfill.onclick = async () => {
+          btnBackfill.disabled = true;
+          btnBackfill.innerHTML = `${svgIcon('sync')}<span>补录中…</span>`;
+          try {
+            const r = await api('/api/onebot/backfill', { groupId: g.groupId, count: 80 });
+            if (r.ok) {
+              if (r.watchedGroups) appState.watchedGroups = r.watchedGroups;
+              if (r.stats) appState.stats = r.stats;
+              renderHeaderAndSchedulerStatus();
+              renderWatchedGroups();
+              showToast(
+                `「${g.displayName}」补录完成：拉取 ${r.fetched ?? 0} 条，新入库 ${r.inserted ?? 0} 条，命中羊毛 ${r.dealHits ?? 0} 条`,
+                'ok'
+              );
+            } else {
+              showToast(r.error || '补录历史消息失败', 'err');
+            }
+          } finally {
+            btnBackfill.disabled = false;
+            btnBackfill.innerHTML = `${svgIcon('inbox')}<span>补录最近 80 条</span>`;
+          }
+        };
+
+        const btnDigestNow = document.createElement('button');
+        btnDigestNow.type = 'button';
+        btnDigestNow.className = 'sm primary';
+        btnDigestNow.innerHTML = `${svgIcon('sparkle')}<span>立即汇总该群</span>`;
+        btnDigestNow.onclick = () => void triggerRunDigest(g.groupId, btnDigestNow);
+
+        const btnRemove = document.createElement('button');
+        btnRemove.type = 'button';
+        btnRemove.className = 'sm danger';
+        btnRemove.textContent = '移除';
+        btnRemove.onclick = () => void removeWatchedGroup(g.groupId);
+
+        btnRow.append(btnBackfill, btnDigestNow, btnRemove);
+        card.append(top, meta, btnRow);
+        container.appendChild(card);
+      }
+    }
+
+    function renderSyncDrawerList() {
+      const listEl = $('syncGroupList');
+      const kw = $('syncFilterInput').value.trim().toLowerCase();
+      const watchedSet = new Set((appState?.settings?.groups || []).map((g) => String(g.groupId)));
+
+      const filtered = syncedOnebotGroups.filter((g) => {
+        if (!kw) return true;
+        return String(g.name || '').toLowerCase().includes(kw) || String(g.groupId || '').includes(kw);
+      });
+
+      if (!filtered.length) {
+        listEl.innerHTML = '<div class="sub-note" style="padding:8px;text-align:center;">未匹配到群聊</div>';
+        return;
+      }
+
+      listEl.innerHTML = '';
+      for (const g of filtered) {
+        const row = document.createElement('div');
+        row.className = 'sync-item';
+
+        const info = document.createElement('div');
+        info.className = 'sync-info';
+        const nm = document.createElement('div');
+        nm.className = 'sync-name';
+        nm.textContent = g.name || `群 ${g.groupId}`;
+        const sb = document.createElement('div');
+        sb.className = 'sync-sub';
+        sb.textContent = `${g.groupId}${g.memberCount ? ` · ${g.memberCount} 人` : ''}`;
+        info.append(nm, sb);
+
+        const already = watchedSet.has(String(g.groupId));
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = already ? 'sm' : 'sm primary';
+        btn.disabled = already;
+        btn.textContent = already ? '已在白名单' : '+ 加入监控';
+        btn.onclick = async () => {
+          await addGroupToSettings({ groupId: g.groupId, name: g.name || '', remark: '' });
+          renderSyncDrawerList();
+        };
+
+        row.append(info, btn);
+        listEl.appendChild(row);
+      }
+    }
+
+    async function saveGroupsPatch(nextGroups, toastMsg = '') {
+      const r = await api('/api/settings', { groups: nextGroups });
+      if (!r.ok) {
+        showToast(r.error || '更新群聊列表失败', 'err');
+        return false;
+      }
+      applyServerState(r, false);
+      if (toastMsg) showToast(toastMsg, 'ok');
+      return true;
+    }
+
+    async function addGroupToSettings({ groupId, name = '', remark = '' }) {
+      const gid = String(groupId || '').trim();
+      if (!/^\d{4,16}$/.test(gid)) {
+        showToast('请输入有效的纯数字 QQ 群号', 'err');
+        return false;
+      }
+      const existing = [...(appState?.settings?.groups || [])];
+      if (existing.some((x) => x.groupId === gid)) {
+        showToast(`群号 ${gid} 已在监控列表中`, 'info');
+        return false;
+      }
+      existing.push({ groupId: gid, name, remark, enabled: true });
+      return saveGroupsPatch(existing, `已添加监控群 ${remark || name || gid}`);
+    }
+
+    async function toggleGroupEnabled(groupId, enabled) {
+      const next = (appState?.settings?.groups || []).map((g) =>
+        g.groupId === groupId ? { ...g, enabled } : g
+      );
+      await saveGroupsPatch(next);
+    }
+
+    async function removeWatchedGroup(groupId) {
+      const next = (appState?.settings?.groups || []).filter((g) => g.groupId !== groupId);
+      await saveGroupsPatch(next, `已移除监控群 ${groupId}`);
+    }
+
+    function updateRevWsPreview() {
+      const enabled = $('cfgRevWsEnabled').checked;
+      $('revWsBox').style.display = enabled ? 'block' : 'none';
+      const port = Number($('cfgRevWsPort').value) || 3011;
+      const url = `ws://127.0.0.1:${port}/onebot/v11/ws`;
+      $('revWsEndpointText').textContent = url;
+      $('guideRevWsCode').textContent = url;
+    }
+
+    function setSchedModeUI(mode) {
+      schedMode = mode === 'daily' ? 'daily' : 'interval';
+      for (const btn of $('segSchedMode').querySelectorAll('button')) {
+        btn.classList.toggle('active', btn.dataset.mode === schedMode);
+      }
+      $('fieldIntervalMinutes').style.display = schedMode === 'interval' ? 'block' : 'none';
+      $('fieldDailyTime').style.display = schedMode === 'daily' ? 'block' : 'none';
+    }
+
+    function markSettingsDirty(dirty = true) {
+      settingsDirty = dirty;
+      $('dirtyHint').textContent = dirty ? '有未保存的修改' : '配置已同步';
+      $('dirtyHint').style.color = dirty ? 'var(--warn)' : 'var(--qd-muted)';
+    }
+
+    function renderSettingsForm(cfg, secretFlags) {
+      if (!cfg) return;
+      pendingClearAccessToken = false;
+      pendingClearApiKey = false;
+      pendingClearWebuiToken = false;
+
+      $('cfgObWsUrl').value = cfg.onebot?.wsUrl ?? '';
+      $('cfgObHttpUrl').value = cfg.onebot?.httpUrl ?? '';
+      $('cfgObToken').value = '';
+      const hasToken = Boolean(secretFlags?.hasAccessToken || cfg.onebot?.hasAccessToken);
+      $('cfgObToken').placeholder = hasToken ? '已保存 Token（留空保持不变）' : '未设置 Token（免密可留空）';
+      $('tokenStateHint').textContent = hasToken ? '已配置密钥' : '未设置';
+
+      $('cfgRevWsEnabled').checked = Boolean(cfg.onebot?.reverseWsEnabled);
+      $('cfgRevWsPort').value = String(cfg.onebot?.reverseWsPort || 3011);
+      updateRevWsPreview();
+
+      $('cfgNcWebuiUrl').value = cfg.napcat?.webuiUrl ?? '';
+      $('cfgNcTargetUin').value = cfg.napcat?.targetUin ?? '';
+      $('cfgNcConfigPath').value = cfg.napcat?.webuiConfigPath ?? '';
+      $('cfgNcAutoStartPath').value = cfg.napcat?.autoStartScriptPath ?? '';
+      $('cfgNcWebuiToken').value = '';
+      const hasNcToken = Boolean(secretFlags?.hasWebuiToken || cfg.napcat?.hasWebuiToken);
+      $('cfgNcWebuiToken').placeholder = hasNcToken
+        ? '已保存 WebUI Token（留空保持不变）'
+        : '留空自动读取 webui.json 或保持不变';
+      $('ncTokenStateHint').textContent = hasNcToken ? '已单独覆盖' : '默认读取 webui.json';
+
+      $('cfgLlmBaseUrl').value = cfg.llm?.baseUrl ?? '';
+      $('cfgLlmApiKey').value = '';
+      const hasKey = Boolean(secretFlags?.hasApiKey || cfg.llm?.hasApiKey);
+      $('cfgLlmApiKey').placeholder = hasKey ? '已保存 API Key（留空保持不变）' : '本地免密网关可留空';
+      $('apiKeyStateHint').textContent = hasKey ? '已配置密钥' : '未设置 / 免密';
+
+      $('cfgLlmModel').value = cfg.llm?.model ?? '';
+      $('cfgLlmEffort').value = cfg.llm?.reasoningEffort ?? '';
+      $('cfgLlmFocus').value = cfg.llm?.focusPrompt ?? '';
+
+      $('cfgSchedEnabled').checked = Boolean(cfg.schedule?.enabled);
+      setSchedModeUI(cfg.schedule?.mode || 'interval');
+      $('cfgIntervalMin').value = String(cfg.schedule?.intervalMinutes ?? 180);
+      $('cfgDailyTime').value = cfg.schedule?.dailyTime || '21:00';
+      $('cfgMinMsgs').value = String(cfg.schedule?.minMessages ?? 8);
+      $('cfgLookbackMin').value = String(cfg.schedule?.lookbackMinutes ?? 360);
+      $('cfgRetentionDays').value = String(cfg.schedule?.retentionDays ?? 14);
+
+      $('cfgDealKeywords').value = (cfg.dealKeywords || []).join(', ');
+      markSettingsDirty(false);
+    }
+
+    function collectSettingsPayload() {
+      return {
+        clearAccessToken: pendingClearAccessToken,
+        clearApiKey: pendingClearApiKey,
+        clearWebuiToken: pendingClearWebuiToken,
+        onebot: {
+          wsUrl: $('cfgObWsUrl').value.trim(),
+          httpUrl: $('cfgObHttpUrl').value.trim(),
+          accessToken: $('cfgObToken').value.trim(),
+          reverseWsEnabled: $('cfgRevWsEnabled').checked,
+          reverseWsPort: Number($('cfgRevWsPort').value) || 3011,
+        },
+        napcat: {
+          webuiUrl: $('cfgNcWebuiUrl').value.trim(),
+          targetUin: $('cfgNcTargetUin').value.trim(),
+          webuiConfigPath: $('cfgNcConfigPath').value.trim(),
+          autoStartScriptPath: $('cfgNcAutoStartPath').value.trim(),
+          webuiToken: $('cfgNcWebuiToken').value.trim(),
+        },
+        llm: {
+          baseUrl: $('cfgLlmBaseUrl').value.trim(),
+          apiKey: $('cfgLlmApiKey').value.trim(),
+          model: $('cfgLlmModel').value.trim(),
+          reasoningEffort: $('cfgLlmEffort').value.trim(),
+          focusPrompt: $('cfgLlmFocus').value.trim(),
+        },
+        schedule: {
+          enabled: $('cfgSchedEnabled').checked,
+          mode: schedMode,
+          intervalMinutes: Number($('cfgIntervalMin').value) || 180,
+          dailyTime: $('cfgDailyTime').value || '21:00',
+          minMessages: Number($('cfgMinMsgs').value) || 8,
+          lookbackMinutes: Number($('cfgLookbackMin').value) || 360,
+          retentionDays: Number($('cfgRetentionDays').value) || 14,
+        },
+        dealKeywords: $('cfgDealKeywords').value,
+      };
+    }
+
+    function applyServerState(state, resetForm = false) {
+      appState = state;
+      populateGroupSelects();
+      renderHeaderAndSchedulerStatus();
+      renderWatchedGroups();
+      if (resetForm || !settingsDirty) {
+        renderSettingsForm(state.settings, state.secretFlags);
+      }
+    }
+
+    async function triggerRunDigest(groupId, triggerBtn, explicitLookbackMin) {
+      const btn = triggerBtn || $('btnRunDigest');
+      const origHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `${svgIcon('sync')}<span>汇总中…</span>`;
+      showToast('正在整理群聊窗口消息并请求模型生成摘要…', 'info', 15000);
+      try {
+        const reqBody = { groupId };
+        if (explicitLookbackMin && Number(explicitLookbackMin) > 0) {
+          reqBody.lookbackMinutes = Number(explicitLookbackMin);
+        }
+        const r = await api('/api/digest/run', reqBody);
+        if (r.stats && appState) appState.stats = r.stats;
+        if (r.watchedGroups && appState) {
+          appState.watchedGroups = r.watchedGroups;
+          renderWatchedGroups();
+        }
+        if (r.scheduler && appState) appState.scheduler = r.scheduler;
+        renderHeaderAndSchedulerStatus();
+
+        if (!r.ok) {
+          showToast(r.error || '汇总未完成', 'err');
+        } else {
+          const genCount = Array.isArray(r.digests)
+            ? r.digests.length
+            : (Number(r.generatedCount ?? r.created ?? (r.digest ? 1 : 0)));
+          const skippedCount = Array.isArray(r.skippedGroups) ? r.skippedGroups.length : Number(r.skippedCount ?? 0);
+          if (genCount > 0) {
+            initialExpandedApplied = false;
+            expandedDigestIds.clear();
+            showToast(`日报生成完成（新增 ${genCount} 篇${skippedCount ? `，跳过低活跃群 ${skippedCount} 个` : ''}）`, 'ok');
+            switchTab('digests');
+          } else if (skippedCount > 0) {
+            const firstReason = r.skippedGroups?.[0]?.reason || '窗口内有效消息数未达阈值';
+            showToast(`未生成新日报：${firstReason}`, 'info');
+          } else {
+            showToast(r.message || '执行完毕（当前无待汇总的新消息）', 'info');
+          }
+          await loadDigests();
+        }
+      } catch (err) {
+        showToast(`汇总异常：${err.message || err}`, 'err');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+      }
+    }
+
+    // Wire Optical Sanctuary Controls
+    $('themeSwitchGroup').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-theme-val]');
+      if (!btn) return;
+      opticsPrefs.theme = btn.dataset.themeVal;
+      applyOpticsPrefs(true);
+    });
+
+    $('scaleSwitchGroup').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-scale-val]');
+      if (!btn) return;
+      opticsPrefs.scale = btn.dataset.scaleVal;
+      applyOpticsPrefs(true);
+    });
+
+    // Wire OneBot Top Badge & Inline QR Controls
+    $('obBadge').addEventListener('click', () => {
+      if (isOneBotOnline(appState?.onebot)) {
+        switchTab('settings');
+        onebotDrawerToggledByUser = true;
+        setOnebotDrawerOpen(true);
+        return;
+      }
+      const banner = $('napcatDiagBanner');
+      if (banner && !banner.hidden) {
+        banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      void refreshDiagNow(true);
+    });
+
+    $('btnRefreshQr').addEventListener('click', () => {
+      qrPollStartedAt = Date.now();
+      setQrDrawerOpen(true, true);
+    });
+
+    $('btnCloseQr').addEventListener('click', () => {
+      setQrDrawerOpen(false, false);
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && qrDrawerOpen && !isOneBotOnline(appState?.onebot)) {
+        if (!qrPollTimer) {
+          startQrPolling();
+        } else {
+          void fetchAndRenderQr(false);
+        }
+      }
+    });
+
+    // Wire OneBot Collapsible Drawer
+    $('btnToggleOnebotDrawer').addEventListener('click', () => {
+      onebotDrawerToggledByUser = true;
+      const isOpen = $('onebotDrawerCard').classList.contains('open');
+      setOnebotDrawerOpen(!isOpen);
+    });
+
+    // Wire Star Filter & Markdown Export Buttons
+    $('btnStarFilterDigests').addEventListener('click', () => {
+      filterStarredDigestsOnly = !filterStarredDigestsOnly;
+      updateStarFilterButtons();
+      renderDigestsView();
+    });
+
+    $('btnExportAllDigests').addEventListener('click', () => {
+      const groupId = $('digestGroupFilter').value || 'all';
+      const items = buildMergedDigestList(currentDigestsCache, groupId);
+      if (!items.length) {
+        showToast('当前列表暂无可导出的日报', 'info');
+        return;
+      }
+      const doc = [
+        `# QQ 群干货日报合集（共 ${items.length} 篇）`,
+        '',
+        `> 导出时间：${fmtTime(Date.now())}`,
+        '',
+        ...items.map((it) => formatDigestExportMarkdown(it)),
+      ].join('\n---\n\n');
+      const now = new Date();
+      const tag = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`;
+      downloadMarkdown(`qq-digests-bundle-${tag}.md`, doc);
+    });
+
+    $('btnStarFilterDeals').addEventListener('click', () => {
+      filterStarredDealsOnly = !filterStarredDealsOnly;
+      updateStarFilterButtons();
+      renderDealsView(currentDealsCache.length);
+    });
+
+    $('btnExportDealsMd').addEventListener('click', () => {
+      const groupId = $('dealGroupFilter').value || 'all';
+      const query = $('dealSearchInput').value.trim();
+      const items = buildMergedDealList(currentDealsCache, groupId, query);
+      if (!items.length) {
+        showToast('当前列表暂无可导出的羊毛线报', 'info');
+        return;
+      }
+      const lines = [
+        `# QQ 群实时羊毛与干货线报（共 ${items.length} 条）`,
+        '',
+        `> 导出时间：${fmtTime(Date.now())}`,
+        '',
+      ];
+      for (const it of items) {
+        lines.push(`## ${it.groupName || `群 ${it.groupId}`} · ${it.senderName || it.senderId || '群友'} (${fmtTime(it.timestampMs)})`);
+        if (Array.isArray(it.dealTags) && it.dealTags.length > 0) {
+          lines.push(`- 标签：${it.dealTags.map((t) => `\`#${t}\``).join(' ')}`);
+        }
+        lines.push('');
+        lines.push(String(it.cleanText || '').trim());
+        const extraUrls = (Array.isArray(it.urls) ? it.urls : [])
+          .map((u) => safeHttpUrl(u))
+          .filter((u) => u && !String(it.cleanText || '').includes(u));
+        if (extraUrls.length > 0) {
+          lines.push('');
+          for (const u of extraUrls) lines.push(`- 链接：${u}`);
+        }
+        lines.push('');
+      }
+      const now = new Date();
+      const tag = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`;
+      downloadMarkdown(`qq-deals-${tag}.md`, lines.join('\n'));
+    });
+
+    // Wire Tab Events
+    for (const btn of document.querySelectorAll('.tab-btn')) {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    }
+
+    $('digestGroupFilter').addEventListener('change', () => void loadDigests());
+    $('btnRefreshDigests').addEventListener('click', () => void loadDigests());
+    $('btnRunDigest').addEventListener('click', () => {
+      const gid = $('digestGroupFilter').value || 'all';
+      const lb = $('digestLookbackSelect')?.value || '';
+      void triggerRunDigest(gid, $('btnRunDigest'), lb);
+    });
+
+    $('dealGroupFilter').addEventListener('change', () => void loadDeals());
+    $('btnRefreshDeals').addEventListener('click', () => void loadDeals());
+    $('dealSearchInput').addEventListener('input', () => {
+      clearTimeout(dealSearchTimer);
+      dealSearchTimer = setTimeout(() => void loadDeals(), 220);
+    });
+    $('btnClearAllMsgs').addEventListener('click', async () => {
+      const gid = $('dealGroupFilter').value || 'all';
+      const r = await api('/api/messages/clear', { groupId: gid });
+      if (r.ok) {
+        if (r.stats && appState) appState.stats = r.stats;
+        if (r.watchedGroups && appState) appState.watchedGroups = r.watchedGroups;
+        renderHeaderAndSchedulerStatus();
+        renderWatchedGroups();
+        await loadDeals();
+        showToast(`已清理 ${r.deleted ?? 0} 条缓存消息`, 'ok');
+      } else {
+        showToast(r.error || '清空失败', 'err');
+      }
+    });
+
+    $('btnAddGroup').addEventListener('click', async () => {
+      const gid = $('inputNewGroupId').value.trim();
+      const remark = $('inputNewGroupRemark').value.trim();
+      const ok = await addGroupToSettings({ groupId: gid, name: '', remark });
+      if (ok) {
+        $('inputNewGroupId').value = '';
+        $('inputNewGroupRemark').value = '';
+      }
+    });
+
+    $('btnSyncGroups').addEventListener('click', async () => {
+      const btn = $('btnSyncGroups');
+      const origHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `${svgIcon('sync')}<span>同步中…</span>`;
+      try {
+        const r = await api('/api/onebot/groups');
+        if (!r.ok) {
+          showToast(r.error || '同步群列表失败，请检查 OneBot HTTP 地址', 'err');
+          return;
+        }
+        syncedOnebotGroups = r.groups || [];
+        if (r.watchedGroups && appState) {
+          appState.watchedGroups = r.watchedGroups;
+          renderWatchedGroups();
+        }
+        $('syncDrawer').classList.add('open');
+        renderSyncDrawerList();
+        showToast(`成功从 OneBot 同步到 ${syncedOnebotGroups.length} 个群聊`, 'ok');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+      }
+    });
+
+    $('btnCloseSyncDrawer').addEventListener('click', () => {
+      $('syncDrawer').classList.remove('open');
+    });
+    $('syncFilterInput').addEventListener('input', () => renderSyncDrawerList());
+
+    // Settings form dirty tracking
+    for (const id of [
+      'cfgObWsUrl', 'cfgObHttpUrl', 'cfgObToken', 'cfgRevWsEnabled', 'cfgRevWsPort',
+      'cfgNcWebuiUrl', 'cfgNcTargetUin', 'cfgNcConfigPath', 'cfgNcAutoStartPath', 'cfgNcWebuiToken',
+      'cfgLlmBaseUrl', 'cfgLlmApiKey', 'cfgLlmModel', 'cfgLlmEffort', 'cfgLlmFocus',
+      'cfgSchedEnabled', 'cfgIntervalMin', 'cfgDailyTime', 'cfgMinMsgs', 'cfgLookbackMin',
+      'cfgRetentionDays', 'cfgDealKeywords'
+    ]) {
+      $(id).addEventListener('input', () => markSettingsDirty(true));
+      $(id).addEventListener('change', () => markSettingsDirty(true));
+    }
+
+    $('cfgRevWsEnabled').addEventListener('change', updateRevWsPreview);
+    $('cfgRevWsPort').addEventListener('input', updateRevWsPreview);
+
+    $('btnCopyRevWs').addEventListener('click', async () => {
+      const ok = await copyTextReliable($('revWsEndpointText').textContent);
+      if (ok) showToast('反向 WS 接入路径已复制', 'ok', 2200);
+    });
+
+    $('btnClearObToken').addEventListener('click', () => {
+      pendingClearAccessToken = true;
+      $('cfgObToken').value = '';
+      $('cfgObToken').placeholder = '将在点击「保存配置」后清除 Token';
+      $('tokenStateHint').textContent = '待清除';
+      markSettingsDirty(true);
+    });
+
+    $('btnClearNcToken').addEventListener('click', () => {
+      pendingClearWebuiToken = true;
+      $('cfgNcWebuiToken').value = '';
+      $('cfgNcWebuiToken').placeholder = '将在点击「保存配置」后恢复默认读取 webui.json';
+      $('ncTokenStateHint').textContent = '待清除';
+      markSettingsDirty(true);
+    });
+
+    $('btnClearApiKey').addEventListener('click', () => {
+      pendingClearApiKey = true;
+      $('cfgLlmApiKey').value = '';
+      $('cfgLlmApiKey').placeholder = '将在点击「保存配置」后清除 API Key';
+      $('apiKeyStateHint').textContent = '待清除';
+      markSettingsDirty(true);
+    });
+
+    $('segSchedMode').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-mode]');
+      if (!btn) return;
+      setSchedModeUI(btn.dataset.mode);
+      markSettingsDirty(true);
+    });
+
+    $('btnDetectMagpie').addEventListener('click', async () => {
+      const btn = $('btnDetectMagpie');
+      btn.disabled = true;
+      try {
+        const r = await api('/api/detect-magpie');
+        if (r.ok && r.baseUrl) {
+          $('cfgLlmBaseUrl').value = r.baseUrl;
+          markSettingsDirty(true);
+          showToast(`已填入本机 Magpie 网关地址：${r.baseUrl}`, 'ok');
+        } else {
+          showToast(r.error || '未探测到 Magpie 网关配置', 'err');
+        }
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    $('btnTestOnebot').addEventListener('click', async () => {
+      const btn = $('btnTestOnebot');
+      const out = $('onebotTestResult');
+      btn.disabled = true;
+      out.textContent = '正在测试连接…';
+      out.style.color = 'var(--qd-muted)';
+      try {
+        const payload = collectSettingsPayload();
+        const r = await api('/api/onebot/test', {
+          ...payload.onebot,
+          clearAccessToken: payload.clearAccessToken,
+        });
+        if (r.ok) {
+          const who = (typeof r.loginUser === 'string' ? r.loginUser.trim() : (r.loginUser?.nickname || r.loginUser?.userId)) || '已连通';
+          out.style.color = 'var(--ok)';
+          out.textContent = `连接成功（HTTP:${r.httpOk ? '通过' : '—'} WS:${r.wsOk ? '通过' : '—'} · ${who}${r.groupCount != null ? ` · ${r.groupCount}个群` : ''}）`;
+        } else {
+          out.style.color = 'var(--err)';
+          out.textContent = `连接失败：${r.error || '未知错误'}`;
+        }
+      } catch (err) {
+        out.style.color = 'var(--err)';
+        out.textContent = `连接异常：${err.message || err}`;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    $('btnTestLlm').addEventListener('click', async () => {
+      const btn = $('btnTestLlm');
+      const out = $('llmTestResult');
+      btn.disabled = true;
+      out.textContent = '正在请求模型…';
+      out.style.color = 'var(--qd-muted)';
+      try {
+        const payload = collectSettingsPayload();
+        const r = await api('/api/llm/test', {
+          ...payload.llm,
+          clearApiKey: payload.clearApiKey,
+        });
+        if (r.ok) {
+          out.style.color = 'var(--ok)';
+          out.textContent = `可用 (${r.latencyMs ?? '?'}ms · ${r.model || payload.llm.model})${r.replyPreview ? `：「${r.replyPreview.slice(0, 36)}」` : ''}`;
+        } else {
+          out.style.color = 'var(--err)';
+          out.textContent = `测试失败：${r.error || '未知错误'}`;
+        }
+      } catch (err) {
+        out.style.color = 'var(--err)';
+        out.textContent = `测试异常：${err.message || err}`;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    $('btnSaveSettings').addEventListener('click', async () => {
+      const btn = $('btnSaveSettings');
+      const origHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `${svgIcon('sync')}<span>保存中…</span>`;
+      try {
+        const payload = collectSettingsPayload();
+        const r = await api('/api/settings', payload);
+        if (r.ok) {
+          applyServerState(r, true);
+          showToast('配置已原子保存并生效', 'ok');
+        } else {
+          showToast(r.error || '保存配置失败', 'err');
+        }
+      } catch (err) {
+        showToast(`保存异常：${err.message || err}`, 'err');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+      }
+    });
+
+    async function refreshStateQuietly() {
+      try {
+        const s = await api('/api/state');
+        if (s.ok) {
+          applyServerState(s, false);
+          if (activeTab === 'deals' && !$('dealSearchInput').value.trim()) {
+            await loadDeals();
+          }
+        }
+      } catch (err) {
+        void err;
+      }
+    }
+
+    async function init() {
+      loadOpticsPrefs();
+      loadStarStore();
+      try {
+        const s = await api('/api/state');
+        if (!s.ok) {
+          setOnebotDrawerOpen(true);
+          showToast(s.error || '初始化状态拉取失败', 'err');
+          return;
+        }
+        applyServerState(s, true);
+        await loadDigests();
+        setInterval(refreshStateQuietly, 6000);
+      } catch (err) {
+        setOnebotDrawerOpen(true);
+        showToast(`面板连接失败：${err.message || err}`, 'err');
+      }
+    }
+
+    void init();
+  </script>
+</body>
+</html>

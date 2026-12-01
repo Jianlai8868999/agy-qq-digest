@@ -1,0 +1,37 @@
+{
+  "name": "agy-qq-digest",
+  "version": "2.0.0",
+  "description": "Zero-dependency OneBot v11 QQ group monitor, real-time deal/tech radar, self-healing NapCat diagnostics, and scheduled AI digest sidecar & standalone web app.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Jianlai8868999",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Jianlai8868999/agy-qq-digest.git"
+  },
+  "homepage": "https://github.com/Jianlai8868999/agy-qq-digest#readme",
+  "bugs": {
+    "url": "https://github.com/Jianlai8868999/agy-qq-digest/issues"
+  },
+  "keywords": [
+    "onebot",
+    "onebot-v11",
+    "napcat",
+    "qq-bot",
+    "ai-digest",
+    "sqlite",
+    "antigravity",
+    "sidecar",
+    "zero-dependency"
+  ],
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node sidecars/qq_digest/server.mjs --standalone",
+    "check": "node scripts/check-syntax.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "lint:privacy": "node scripts/check-privacy.mjs",
+    "ci": "npm run check && npm run lint:privacy && npm test"
+  }
+}

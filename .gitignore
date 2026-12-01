@@ -1,0 +1,45 @@
+# Runtime data, secrets, and SQLite databases
+settings.json
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.log
+mcp-ipc/
+cache/
+data/
+state/
+
+# NapCat / OneBot personal configs & local launcher scripts
+webui.json
+onebot11_*.json
+napcat_*.json
+NapCat-AutoStart.vbs
+!scripts/NapCat-AutoStart.example.vbs
+
+# Environment & local credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Node & build artifacts
+node_modules/
+coverage/
+.nyc_output/
+scratch/
+_backup*/
+backups/
+my-data/
+tmp-dev-data/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/

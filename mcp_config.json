@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "qq-digest": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/mcp/mcp-server.mjs"
+      ]
+    }
+  }
+}
