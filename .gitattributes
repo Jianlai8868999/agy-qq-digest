@@ -1,0 +1,2 @@
+# Enforce LF line endings across all platforms (matches npm run lint:privacy)
+* text=auto eol=lf

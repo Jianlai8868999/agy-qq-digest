@@ -74,7 +74,7 @@ function scanFile(fullPath, relPosix) {
   }
 
   const ext = path.extname(base).toLowerCase();
-  if (!TEXT_EXTENSIONS.has(ext) && base !== 'LICENSE' && base !== '.gitignore') {
+  if (!TEXT_EXTENSIONS.has(ext) && base !== 'LICENSE' && base !== '.gitignore' && base !== '.gitattributes') {
     return findings;
   }
 
