@@ -124,13 +124,26 @@ node sidecars/qq_digest/server.mjs --standalone --port 3948 --data-dir ./tmp-dev
 
 启动后打开浏览器访问 `http://127.0.0.1:3948/`，在 **连接与模型** 标签页填入 OneBot 与模型配置即可使用。
 
-### 方式二：作为 Antigravity IDE 插件安装
+### 方式二：作为 Antigravity IDE / App 插件安装
 
-1. 将仓库克隆或复制到 `~/.gemini/config/plugins/agy-qq-digest/`：
+> 提示：本插件目前尚未提交至 Antigravity 官方内置 Marketplace 商店，因此客户端搜索栏暂不会列出；请直接使用以下任一官方支持方式从 GitHub 安装：
+
+1. **方案 A（推荐 · Antigravity CLI 一键从 GitHub 直装）**：
    ```bash
-   git clone https://github.com/Jianlai8868999/agy-qq-digest.git ~/.gemini/config/plugins/agy-qq-digest
+   agy plugin install https://github.com/Jianlai8868999/agy-qq-digest
+   agy plugin list
    ```
-2. 在 Antigravity 右侧辅助栏（Aux Pane）点击 **`+`** → 选择 **`agy-qq-digest`**，或在对话中通过 `qq-digest` Skill 唤起面板 `[QQ 群干货雷达](sidecar://agy-qq-digest/qq_digest/)`。
+2. **方案 B（手动克隆 · 桌面 App / IDE 通用）**：
+   将仓库克隆到 Antigravity 全局插件目录 `~/.gemini/config/plugins/agy-qq-digest/`：
+   - **Windows (PowerShell)**：
+     ```powershell
+     git clone https://github.com/Jianlai8868999/agy-qq-digest.git "$env:USERPROFILE\.gemini\config\plugins\agy-qq-digest"
+     ```
+   - **macOS / Linux**：
+     ```bash
+     git clone https://github.com/Jianlai8868999/agy-qq-digest.git ~/.gemini/config/plugins/agy-qq-digest
+     ```
+3. **启用面板**：安装后重启或在 Antigravity 右侧辅助栏（Aux Pane）点击 **`+`** → 选择 **`agy-qq-digest`**，也可在对话中通过 `qq-digest` Skill 唤起面板 `[QQ 群干货雷达](sidecar://agy-qq-digest/qq_digest/)`。
 
 ---
 

@@ -1,8 +1,26 @@
 {
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "agy-qq-digest",
   "displayName": "QQ 群干货雷达 · QQ Digest",
   "version": "2.0.0",
   "description": "Connect to specified QQ groups via standard OneBot v11 to capture real-time deals/useful info and generate scheduled background AI digests in the Antigravity side pane or standalone web mode.",
+  "author": {
+    "name": "Jianlai8868999",
+    "url": "https://github.com/Jianlai8868999"
+  },
+  "homepage": "https://github.com/Jianlai8868999/agy-qq-digest#readme",
+  "repository": "https://github.com/Jianlai8868999/agy-qq-digest",
+  "license": "MIT",
+  "keywords": [
+    "onebot",
+    "onebot-v11",
+    "napcat",
+    "qq-bot",
+    "ai-digest",
+    "sqlite",
+    "sidecar",
+    "mcp-app"
+  ],
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Open the agy-qq-digest side panel to connect OneBot v11 and pick QQ groups to monitor",
