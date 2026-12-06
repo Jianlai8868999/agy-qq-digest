@@ -1158,6 +1158,11 @@ export function createRuntime({
     }
   }
 
+  function isAllowedFetchSite(fetchSiteHeader) {
+    if (!fetchSiteHeader) return true;
+    return String(fetchSiteHeader).trim().toLowerCase() !== 'cross-site';
+  }
+
   function safeMatchSecret(provided, expected) {
     const a = Buffer.from(String(provided ?? ''), 'utf8');
     const b = Buffer.from(String(expected ?? ''), 'utf8');
@@ -1189,9 +1194,16 @@ export function createRuntime({
         }
 
         if (req.method === 'GET' && pathname === '/preload.js') {
+          if (!isAllowedOriginHeader(req.headers.origin) || !isAllowedFetchSite(req.headers['sec-fetch-site'])) {
+            res.writeHead(403, { 'Content-Type': 'application/json; charset=utf-8' });
+            res.end(JSON.stringify({ ok: false, error: 'Forbidden: cross-origin script load rejected' }));
+            return;
+          }
           res.writeHead(200, {
             'Content-Type': 'application/javascript; charset=utf-8',
             'Cache-Control': 'no-store',
+            'Cross-Origin-Resource-Policy': 'same-origin',
+            'X-Content-Type-Options': 'nosniff',
           });
           res.end(
             `window.sidecar = { fetch(route, opts) { const init = opts ? { ...opts } : {}; const headers = new Headers(init.headers || {}); headers.set('X-Sidecar-CSRF', ${JSON.stringify(csrfToken)}); if (init.body && !headers.has('Content-Type')) headers.set('Content-Type', 'application/json'); init.headers = headers; return fetch(route, init); } };\n`
@@ -1206,7 +1218,7 @@ export function createRuntime({
             res.end(JSON.stringify({ ok: false, error: 'Method Not Allowed' }));
             return;
           }
-          if (!isAllowedOriginHeader(req.headers.origin)) {
+          if (!isAllowedOriginHeader(req.headers.origin) || !isAllowedFetchSite(req.headers['sec-fetch-site'])) {
             res.writeHead(403, { 'Content-Type': 'application/json; charset=utf-8' });
             res.end(JSON.stringify({ ok: false, error: 'Forbidden: non-loopback Origin rejected' }));
             return;

@@ -92,8 +92,15 @@ test('server: standalone server enforces CSRF + Origin validation and serves red
 
   const preloadRes = await fetch(`${handle.url}preload.js`);
   assert.equal(preloadRes.status, 200);
+  assert.equal(preloadRes.headers.get('cross-origin-resource-policy'), 'same-origin');
   const preloadJs = await preloadRes.text();
   assert.ok(preloadJs.includes('X-Sidecar-CSRF'));
+
+  // Cross-site XSSI attempt on /preload.js -> 403
+  const xssiPreload = await fetch(`${handle.url}preload.js`, {
+    headers: { 'Sec-Fetch-Site': 'cross-site' },
+  });
+  assert.equal(xssiPreload.status, 403);
 
   // Missing CSRF token -> 403
   const missingCsrf = await fetch(`${handle.url}api/state`, {
